@@ -1,11 +1,12 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v8-portais-pautas`;
+const cacheName = `${prefix}v9-portais-pautas-dezembro`;
 const publicFiles = new Set([
   './', './index.html', './radar.html', './relogios.html', './pautas-relogios.html', './relogios-mercado.html', './relogios-microbrands.html', './relogios-mickey.html', './relogios-formula-1.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
   './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js',
   './foto-seiko.webp', './foto-knot.webp', './foto-dennison.webp', './foto-citizen.webp', './foto-formula.webp', './foto-senna.webp',
+  './foto-outline-lemon.webp', './foto-citizen-kei.webp', './foto-fossil-big-tic.webp',
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener('install', event => {

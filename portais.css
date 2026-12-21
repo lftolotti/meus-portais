@@ -95,3 +95,13 @@
  .showcase-media{height:221px}
  .showcase-media img{top:53%}
 }
+
+/* Seleção de dezembro: paletas das novas fotos. */
+[data-photo=outline-lemon]{--cover:#f6ebce;--bloom:#e4c36e;--cover-ink:#291d0c;--cover-muted:#665022;--badge:#eed89e;--badge-ink:#543c12}
+[data-photo=citizen-kei]{--cover:#162333;--bloom:#415d7e;--cover-ink:#f7fbff;--cover-muted:#d3dfed;--badge:#304761;--badge-ink:#f0f7ff;--plus:#f7fbff;--plus-ink:#162333}
+[data-photo=fossil-big-tic]{--cover:#fae8e6;--bloom:#f3b3aa;--cover-ink:#250e12;--cover-muted:#783438;--badge:#f4d1cd;--badge-ink:#782527}
+:is([data-photo=outline-lemon],[data-photo=citizen-kei],[data-photo=fossil-big-tic]) .watch-stage img{width:86%;height:88%;filter:drop-shadow(0 6px 9px #14203536)}
+@media(max-width:768px){.edition-showcase[data-photo=outline-lemon] .showcase-media img{height:328px;top:54%;transform:translate(-50%,-50%) rotate(-59deg)}}
+
+/* Os links seguem o ícone, na mesma margem do conteúdo. */
+.nav-shell{justify-content:flex-start;column-gap:clamp(12px,3vw,24px)}
