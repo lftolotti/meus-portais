@@ -1,9 +1,9 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v2-dark-hub`;
+const cacheName = `${prefix}v3-dark-watches`;
 const publicFiles = new Set([
-  './', './index.html', './radar.html', './site.css', './radar.webp', './icone.svg',
+  './', './index.html', './radar.html', './relogios.html', './site.css', './radar.webp', './icone.svg',
   './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js',
 ].map(path => new URL(path, scope).href));
 
