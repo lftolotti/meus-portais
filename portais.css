@@ -143,3 +143,38 @@
  .radar-stories{grid-template-columns:minmax(0,1fr)}
  .radar-story{border-radius:24px}
 }
+
+/* Radar: the same cover cards and controls as Relógios. */
+.radar-main .watch-section{--edge:calc((100% - var(--content)) / 2);padding-block:clamp(38px,5vw,67px)}
+.radar-main .watch-section:nth-of-type(even){background:#fff}
+.radar-main .watch-edition{list-style:none;padding-block:4px 2px}
+.radar-main .watch-feature{height:100%}
+.radar-main .watch-caption{padding-top:25px;padding-bottom:0}
+.radar-main .watch-caption h3{font-size:clamp(27px,3vw,38px);max-width:17ch}
+.radar-main .watch-edition.has-more .watch-stage{margin-top:auto;height:auto;aspect-ratio:1.5}
+.radar-main .watch-stage img,.radar-detail .watch-stage img{object-fit:cover;display:block}
+.radar-main .watch-stage::after,.radar-detail .watch-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--cover),transparent 37%)}
+.radar-main .watch-feature::after{background:#f7f5f1;color:#1d1d1f}
+[data-radar-art]{--cover-ink:#fffaf5;--cover-muted:#f1e8dd;--badge-ink:#fff8f0;--bloom:var(--cover)}
+.radar-detail{max-width:880px}
+.radar-detail .story-banner{padding-bottom:0}
+.radar-detail .story-banner h1{font-size:clamp(32px,5vw,57px);line-height:1.06;letter-spacing:-.045em;max-width:21ch}
+.radar-detail .radar-pubdate{color:var(--cover-muted);font-size:14px;margin-top:13px}
+.radar-detail .watch-stage{margin-top:12px;height:clamp(205px,48vw,430px);margin-inline:-32px}
+.radar-detail-copy{display:grid;gap:20px;max-width:640px;margin:30px auto 0;font-size:clamp(17px,2vw,20px);line-height:1.5}
+.radar-detail-copy .why{padding-inline-start:14px;border-inline-start:2px solid #2f5b4d}
+.radar-detail-copy .why strong{display:block;font-size:14px;color:#235344}
+.radar-detail-copy .refs{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 16px}
+.radar-detail-copy .refs a{font-size:15px;display:inline-flex;min-height:44px;align-items:center;gap:4px;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:768px){.radar-main .watch-edition.has-more{--card-size:min(79vw,360px)}.radar-main .watch-caption{padding-inline:23px}.radar-detail .watch-stage{margin-inline:-23px}}
+
+[data-radar-art=migracao-fixa]{--cover:#142f29;--badge:#294b42}
+[data-radar-art=rubrica-gds]{--cover:#1d3832;--badge:#35574e}
+[data-radar-art=adocao-zeroheight]{--cover:#273a34;--badge:#3c5049}
+[data-radar-art=storybook-11]{--cover:#192d4a;--badge:#304b70}
+[data-radar-art=nys-mcp]{--cover:#213651;--badge:#344e6a}
+[data-radar-art=pl981-apps]{--cover:#412d24;--badge:#624438}
+[data-radar-art=afm-auditoria]{--cover:#402f24;--badge:#5b4536}
+[data-radar-art=en301549]{--cover:#463423;--badge:#5e4732}
+[data-radar-art=wcag3]{--cover:#42302d;--badge:#613e36}
+[data-radar-art=lbi-nbr]{--cover:#432d25;--badge:#624436}
