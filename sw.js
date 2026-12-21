@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v6-portais-light`;
+const cacheName = `${prefix}v7-portais-nav`;
 const publicFiles = new Set([
   './', './index.html', './radar.html', './relogios.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
   './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js',
