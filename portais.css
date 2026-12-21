@@ -33,3 +33,65 @@
 /* Compact, equal-width filter chips. The click area extends beyond the visual pill. */
 .watch-filter-bar .watch-tags{display:grid;grid-template-columns:repeat(4,minmax(0,132px));gap:2px 6px;margin-top:4px}.watch-filter-bar .watch-tags button{position:relative;isolation:isolate;width:100%;min-height:44px;padding:4px 6px;border:0;background:none;color:#303036;font-size:12px;font-weight:500;line-height:1.17;white-space:normal}.watch-filter-bar .watch-tags button::before{content:"";position:absolute;z-index:-1;inset:8px 0;border-radius:999px;border:1px solid #d7d7dc;background:#fff}.watch-filter-bar .watch-tags button:hover::before{background:#ededef}.watch-filter-bar .watch-tags button[aria-pressed=true]{color:#fff}.watch-filter-bar .watch-tags button[aria-pressed=true]::before{border-color:#1d1d1f;background:#1d1d1f}.watch-filter-bar .watch-tags button:focus-visible{outline-offset:0;border-radius:999px}.watch-filter-status{margin-top:6px}.watch-filter-label{margin:0}
 @media(max-width:560px){.watch-filter-bar .watch-tags{grid-template-columns:repeat(2,minmax(0,132px))}}
+
+/* One cover surface per story, tinted from the dial or original photograph. */
+[data-photo=seiko]{--cover:#e4f2ef;--bloom:#b2dcd5;--cover-ink:#162724;--cover-muted:#345b53;--badge:#cbe7e1;--badge-ink:#174d45}
+[data-photo=knot]{--cover:#f5ece2;--bloom:#e2c9ac;--cover-ink:#281a11;--cover-muted:#604632;--badge:#ead9c8;--badge-ink:#5d381c}
+[data-photo=dennison]{--cover:#0b2331;--bloom:#245363;--cover-ink:#fff;--cover-muted:#b4d5df;--badge:#22485a;--badge-ink:#e2f4f8;--plus:#fff;--plus-ink:#172a35}
+[data-photo=citizen]{--cover:#181611;--bloom:#4a331b;--cover-ink:#fff8ec;--cover-muted:#e4cda6;--badge:#594327;--badge-ink:#fff0d6;--plus:#fff8ec;--plus-ink:#2c2114}
+[data-photo=formula]{--cover:#ebefeb;--bloom:#cbd7c9;--cover-ink:#1a2922;--cover-muted:#425d52;--badge:#d8e4da;--badge-ink:#234c37}
+[data-photo=senna]{--cover:#38200f;--bloom:#ad7436;--cover-ink:#fff8eb;--cover-muted:#ffdfb1;--badge:#624021;--badge-ink:#ffebc9;--plus:#fff8eb;--plus-ink:#3e210d}
+.watch-section.watch-section .watch-feature,.story-banner,.edition-showcase[data-photo]{background:radial-gradient(ellipse at 62% 100%,var(--bloom) 0%,transparent 65%),var(--cover);color:var(--cover-ink)}
+.edition-showcase[data-photo] .edition-label{color:var(--cover-muted)}.edition-showcase[data-photo] .showcase-media img{filter:drop-shadow(0 12px 15px #203b3b40)}
+.watch-item .watch-caption{flex:0 0 auto;padding-bottom:8px;z-index:1}.watch-edition.has-more .watch-caption{min-height:0}.watch-caption h3{max-width:18ch;line-height:1.02}.watch-item .watch-item-kind,.story-banner .watch-item-kind{background:var(--badge);color:var(--badge-ink)}
+.watch-edition.has-more .watch-stage{height:clamp(260px,31vw,380px);margin-top:auto}.watch-edition.has-more .watch-item::after{background:var(--plus,#1d1d1f);color:var(--plus-ink,#fff);z-index:2}
+.watch-item:has(.watch-more-sources){--sources:0px}.watch-item[data-photo=knot] .watch-stage img,.story[data-photo=knot] .watch-stage img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 64% 63% at 50% 50%,#000 71%,transparent 99%);mask-image:radial-gradient(ellipse 64% 63% at 50% 50%,#000 71%,transparent 99%)}
+.watch-item[data-photo=dennison] .watch-stage img,.watch-item[data-photo=senna] .watch-stage img,.story[data-photo=dennison] .watch-stage img,.story[data-photo=senna] .watch-stage img{object-fit:cover;object-position:center;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 25%);mask-image:linear-gradient(180deg,transparent 0%,#000 25%)}
+.watch-item[data-photo=formula] .watch-stage img,.story[data-photo=formula] .watch-stage img{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 77% 88% at 50% 50%,#000 39%,transparent 98%);mask-image:radial-gradient(ellipse 77% 88% at 50% 50%,#000 39%,transparent 98%)}
+.watch-item[data-photo=citizen] .watch-stage img,.story[data-photo=citizen] .watch-stage img{filter:drop-shadow(0 10px 18px #0b0708b0)}
+@media(min-width:769px){.watch-edition:not(.has-more) .watch-caption{padding:46px}.watch-item[data-photo=seiko] .watch-stage img{max-height:93%}.watch-item[data-photo=citizen] .watch-stage img{max-height:90%}}
+@media(max-width:768px){.watch-edition.has-more .watch-stage{height:245px}.watch-item .watch-caption{padding-bottom:12px}.watch-edition:not(.has-more) .watch-stage{height:285px;padding:7px 0 14px}}
+/* Stable deep links to the original editorial text and sources, with no script dependency. */
+.story-list{width:min(100% - 44px,880px);margin:30px auto 80px}.story{scroll-margin-top:90px}.story+.story{margin-top:45px}.story-list:has(>.story:target)>.story:not(:target){display:none}.story-banner{border-radius:28px;overflow:hidden;padding:26px 32px 0;isolation:isolate}.story-back{display:inline-flex;gap:5px;align-items:center;min-height:44px;color:var(--cover-ink);font-size:14px;margin-bottom:12px}.story-back span{font-size:23px;line-height:1}.story-banner h1{font-size:clamp(32px,5.6vw,58px);line-height:1.03;letter-spacing:-.045em;font-weight:600;max-width:19ch}.story-banner .watch-stage{margin:16px -32px 0;height:clamp(245px,34vw,370px)}.story-banner .watch-stage img{max-height:100%}.story-copy{max-width:60ch;margin:28px auto 0;font-size:18px;line-height:1.5}.story-copy p+p{margin-top:12px}.story-copy .watch-credit{font-size:13px}.story-copy h2{font-size:18px;margin:24px 0 8px}.story-copy ul{padding-left:20px}.story-copy li+li{margin-top:4px}.story-copy a{text-decoration:underline;text-underline-offset:3px}.story-header .story-kicker{font-size:12px}
+@media(max-width:768px){.story-banner{padding:18px 23px 0;border-radius:24px}.story-banner .watch-stage{margin-inline:-23px}.story-copy{font-size:16px}}
+[data-photo=formula] .watch-stage{background:transparent}.watch-item[data-photo=formula] .watch-stage img,.story[data-photo=formula] .watch-stage img{height:auto;max-height:100%;-webkit-mask-image:linear-gradient(180deg,transparent,#000 19%,#000 76%,transparent);mask-image:linear-gradient(180deg,transparent,#000 19%,#000 76%,transparent)}
+.watch-edition.has-more .watch-item::after{content:none}.watch-feature{position:relative}.watch-feature::after{content:"+";position:absolute;z-index:2;pointer-events:none;right:18px;bottom:18px;width:36px;height:36px;border-radius:50%;background:var(--plus,#1d1d1f);color:var(--plus-ink,#fff);display:grid;place-items:center;font-size:28px;line-height:1;font-weight:400}.watch-feature:focus-visible::after{box-shadow:0 0 0 2px var(--cover)}
+.story-banner .watch-item-kind{display:table;width:max-content;padding:5px 11px;margin-bottom:12px;border-radius:999px;font-size:12px;line-height:1.34}.story:target:focus{outline:none}
+/* A single filter strip. Its controls stay reachable by swipe and keyboard. */
+.watch-filter-bar .watch-tags{display:flex;flex-flow:row nowrap;justify-content:flex-start;gap:6px;max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#c4c4c9 transparent;scroll-padding-inline:2px;padding-inline:2px}
+.watch-filter-bar .watch-tags>li{flex:0 0 auto}
+.watch-filter-bar .watch-tags button{width:auto;min-width:57px;min-height:44px;padding-inline:12px;white-space:nowrap}
+.watch-filter-bar .watch-tags button::before{border:0;background:#f3f3f5}
+.watch-filter-bar .watch-tags button:hover::before{background:#e9e9ed}
+.watch-filter-bar .watch-tags button[aria-pressed=true]::before{background:#1d1d1f}
+.nav-shell .globalmark{margin-right:0;margin-left:-10px}
+/* Shared content rail. Rounded surfaces keep their own readable inner padding. */
+.nav-shell{width:var(--content);max-width:none;padding-inline:0}
+.nav-shell .globalmark{margin-left:0;justify-content:flex-start}
+.nav-shell .globalmark svg{flex-shrink:0}
+.globalfooter>div{width:var(--content);max-width:none;padding-inline:0}
+.story-list{width:var(--content);max-width:none}.story-copy{max-width:700px}
+.watch-filter-bar .watch-tags{padding-inline:0}
+.watch-filter-bar .watch-tags button:focus-visible{outline-offset:-3px}
+.watch-chapter-page .watch-section{padding-top:54px;min-height:65vh}
+.watch-chapter-page .section-title{font-size:clamp(40px,6vw,76px)}
+.chapter-back{display:inline-flex;align-items:center;margin:0 var(--edge) 18px;min-height:44px;font-size:14px;color:var(--link)}
+@media(max-width:768px){
+ :root{--content:calc(100% - 44px)}
+ .nav-shell{justify-content:space-between}
+ .watch-paths{display:flex;justify-content:space-between;gap:5px}
+ .chapter-link{padding-inline:0}
+ .watch-chapter-page .watch-section{padding-top:26px}
+ .showcase-text{padding-inline:18px}
+}
+.watch-chapter-page .section-title h1{font-size:inherit;line-height:1.04;letter-spacing:-.047em;font-weight:600}
+.watch-caption h2{max-width:18ch;line-height:1.02;letter-spacing:-.035em;font-size:clamp(25px,3vw,38px);font-weight:600}
+.edition-showcase[data-photo] .showcase-media{-webkit-mask-image:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 16%,#000 82%,transparent)}
+@media(max-width:768px){
+ .story{scroll-margin-top:112px}
+ .intro-heading h1{font-size:clamp(42px,12vw,49px)}
+ .edition-showcase{border-radius:24px}
+ .showcase-text h2{margin-top:3px}
+ .showcase-media{height:221px}
+ .showcase-media img{top:53%}
+}

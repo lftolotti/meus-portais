@@ -1,9 +1,9 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v7-portais-nav`;
+const cacheName = `${prefix}v8-portais-pautas`;
 const publicFiles = new Set([
-  './', './index.html', './radar.html', './relogios.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
+  './', './index.html', './radar.html', './relogios.html', './pautas-relogios.html', './relogios-mercado.html', './relogios-microbrands.html', './relogios-mickey.html', './relogios-formula-1.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
   './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js',
   './foto-seiko.webp', './foto-knot.webp', './foto-dennison.webp', './foto-citizen.webp', './foto-formula.webp', './foto-senna.webp',
 ].map(path => new URL(path, scope).href));
@@ -25,17 +25,22 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   // Exact, versioned public allowlist: never intercept other paths, queries, or origins.
-  if (request.method !== 'GET' || !publicFiles.has(request.url)) return;
+  if (request.method !== 'GET') return;
+  const cacheURL = new URL(request.url);
+  // A same-page anchor selects a story, not another network resource.
+  if (request.mode === 'navigate') cacheURL.hash = '';
+  const key = cacheURL.href;
+  if (!publicFiles.has(key)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     try {
       const response = await fetch(request);
-      if (response.ok && !response.redirected && response.url === request.url) {
-        try { await cache.put(request, response.clone()); } catch (_) { /* Network still works. */ }
+      if (response.ok && !response.redirected && response.url.split('#', 1)[0] === key) {
+        try { await cache.put(key, response.clone()); } catch (_) { /* Network still works. */ }
       }
       return response;
     } catch (error) {
-      const offline = await cache.match(request);
+      const offline = await cache.match(key);
       if (offline) return offline;
       throw error;
     }
