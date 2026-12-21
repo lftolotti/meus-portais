@@ -1,10 +1,10 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v3-dark-watches`;
+const cacheName = `${prefix}v4-watch-filters`;
 const publicFiles = new Set([
   './', './index.html', './radar.html', './relogios.html', './site.css', './radar.webp', './icone.svg',
-  './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js',
+  './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js',
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener('install', event => {
