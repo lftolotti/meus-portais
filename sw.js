@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v12-radar-capas-20261221`;
+const cacheName = `${prefix}v13-radar-leitura-completa`;
 const publicFiles = new Set([
   './', './index.html', './radar.html', './relogios.html', './pautas-relogios.html', './relogios-mercado.html', './relogios-microbrands.html', './relogios-mickey.html', './relogios-formula-1.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
   './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js',
