@@ -56,6 +56,7 @@ for n in sorted(assets):
  else:shutil.copyfile(src/n,out/n)
 head=worker[:old.start(1)]; tail=worker[old.end(1):]
 worker=head+'\n  '+',\n  '.join(repr('./'+n) for n in ['./']+sorted(assets) if n!='./') + ',\n  \'./\',\n'+tail
-worker=worker.replace('v16-filtro-edicoes',f'v16-filtro-edicoes-{today.isoformat()}')
+worker, count = re.subn(r'(const cacheName = `\$\{prefix\}[^`]+)(`;)', lambda m: m[1]+'-'+today.isoformat()+m[2], worker, count=1)
+assert count==1, 'Missing versioned service-worker cache'
 (out/'sw.js').write_text(worker)
 print(f'{today.isoformat()}: {len(assets)+1} public files; {len(removed_pages)} individual expired or future pages removed.')
