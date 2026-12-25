@@ -1,10 +1,10 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v15-card-privado-compacto`;
+const cacheName = `${prefix}v16-filtro-edicoes`;
 const publicFiles = new Set([
   './', './index.html', './radar.html', './relogios.html', './pautas-relogios.html', './relogios-mercado.html', './relogios-microbrands.html', './relogios-mickey.html', './relogios-formula-1.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
-  './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js',
+  './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js', './edicoes.js',
   './foto-seiko.webp', './foto-knot.webp', './foto-dennison.webp', './foto-citizen.webp', './foto-formula.webp', './foto-senna.webp',
   './foto-outline-lemon.webp', './foto-citizen-kei.webp', './foto-fossil-big-tic.webp',
   './radar-migracao-fixa.webp', './radar-migracao-fixa.html', './radar-rubrica-gds.webp', './radar-rubrica-gds.html',
@@ -12,6 +12,11 @@ const publicFiles = new Set([
   './radar-nys-mcp.webp', './radar-nys-mcp.html', './radar-pl981-apps.webp', './radar-pl981-apps.html',
   './radar-afm-auditoria.webp', './radar-afm-auditoria.html', './radar-en301549.webp', './radar-en301549.html',
   './radar-wcag3.webp', './radar-wcag3.html', './radar-lbi-nbr.webp', './radar-lbi-nbr.html',
+  './radar-meta-agentes.html', './radar-meta-agentes.webp',
+  './radar-figma-diretrizes.html', './radar-figma-diretrizes.webp',
+  './radar-acm-lojas.html', './radar-acm-lojas.webp',
+  './radar-china-gbt37668.html', './radar-china-gbt37668.webp',
+  './radar-browserstack-leitores-tela.html', './radar-browserstack-leitores-tela.webp',
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener('install', event => {

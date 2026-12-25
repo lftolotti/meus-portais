@@ -1,0 +1,69 @@
+'use strict';
+(() => {
+  const main=document.querySelector('main[data-editions]'); if(!main) return;
+  const dated=[...main.querySelectorAll('[data-published]')];
+  const cards=dated.filter(x=>x.matches('.watch-item,.story'));
+  const sections=[...main.querySelectorAll('.watch-section')];
+  const control=main.querySelector('.editions-control'), select=control?.querySelector('select');
+  const status=control?.querySelector('.editions-status'), empty=main.querySelector('.editions-empty');
+  const sp=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'});
+  const label=new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'short',day:'2-digit',month:'2-digit'});
+  const full=new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'});
+  const date=value=>new Date(value+'T12:00:00Z');
+  const categories=new Map(), group=main.dataset.editions;
+  let today='', dates=[], selected='', timer;
+  const dateMatches=x=>dates.includes(x.dataset.published)&&(!selected||selected===x.dataset.published);
+  function render(){
+    let matched=0,visible=0;
+    const target=group==='articles'&&location.hash?cards.find(x=>x.id===location.hash.slice(1)):null;
+    const missingTarget=group==='articles'&&location.hash&&(!target||!dateMatches(target));
+    for(const item of dated){
+      const isCard=cards.includes(item), dayOk=!missingTarget&&dateMatches(item);
+      const category=categories.get(item.closest('.watch-section'))||'todas';
+      const topicOk=!item.matches('.watch-item')||category==='todas'||(item.dataset.topics||'').split(/\s+/).includes(category);
+      item.hidden=!(dayOk&&topicOk);
+      if(isCard&&dayOk)matched++;
+      if(isCard&&!item.hidden)visible++;
+    }
+    for(const section of sections){
+      const all=[...section.querySelectorAll('.watch-item[data-published]')];
+      section.hidden=group!=='chapter'&&!all.some(dateMatches);
+      const hits=all.filter(x=>!x.hidden).length;
+      const local=section.querySelector('.watch-filter-status');
+      if(local)local.textContent=hits?`${hits} ${hits===1?'pauta':'pautas'} nesta seção`:'Nenhuma pauta para este filtro.';
+      for(const a of main.querySelectorAll('.radar-themes a'))if(a.hash===`#${section.getAttribute('aria-labelledby')}`)a.hidden=section.hidden;
+    }
+    const themes=main.querySelector('.radar-themes');
+    if(themes)themes.hidden=![...themes.querySelectorAll('a')].some(a=>!a.hidden);
+    const edition=main.querySelector('.radar-intro .edition time');
+    if(edition){const latest=cards.filter(dateMatches).map(x=>x.dataset.published).sort().at(-1);
+      edition.parentElement.hidden=!latest;if(latest){edition.dateTime=latest;edition.textContent=full.format(date(latest));}}
+    if(empty)empty.hidden=matched!==0;
+    if(status)status.textContent=visible?`${visible} ${visible===1?'pauta disponível':'pautas disponíveis'}`:'';
+    main.dispatchEvent(new Event('editionfilterchange',{bubbles:true}));
+    return target&&!target.hidden?target:null;
+  }
+  function check(first=false){
+    if(typeof first!=='boolean')first=false;
+    const next=sp.format(new Date());
+    if(next!==today||first){
+      today=next;const stamp=date(today).getTime();
+      dates=Array.from({length:5},(_,i)=>new Date(stamp-i*864e5).toISOString().slice(0,10));
+      if(!dates.includes(selected))selected='';
+      if(select){select.replaceChildren(new Option('Últimos 5 dias',''),...dates.map(d=>new Option(label.format(date(d)),d)));select.value=selected;control.hidden=false;}
+      const target=render();if(first&&target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+    clearTimeout(timer);timer=setTimeout(check,Math.min(60000,Math.max(1000,Date.parse(today+'T00:00:00-03:00')+864e5-Date.now()+150)));
+  }
+  for(const section of sections){
+    const bar=section.querySelector('.watch-filter-bar');if(!bar)continue;
+    const buttons=[...bar.querySelectorAll('button[data-filter]')];
+    for(const b of buttons)b.addEventListener('click',()=>{categories.set(section,b.dataset.filter);for(const item of buttons)item.setAttribute('aria-pressed',String(item===b));render();});
+    bar.hidden=!buttons.length;
+  }
+  select?.addEventListener('change',()=>{selected=select.value;render();});
+  window.addEventListener('pageshow',check);
+  window.addEventListener('hashchange',()=>{if(group==='articles'){const target=render();target?.scrollIntoView({block:'start'});}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+  check(true);
+})();

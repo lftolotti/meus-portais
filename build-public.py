@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Build the public GitHub Pages artifact. No private content is an input."""
+import argparse
+from datetime import date, datetime, timedelta
+from pathlib import Path
+import re
+import shutil
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+from bs4 import BeautifulSoup
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--source', type=Path, default=Path('.'))
+parser.add_argument('--out', type=Path, default=Path('_site'))
+parser.add_argument('--date', type=date.fromisoformat)
+args=parser.parse_args()
+src=args.source.resolve(); out=args.out.resolve()
+if out==src or out.exists():parser.error('Use a new build directory, outside the source root or in a new child directory.')
+today=args.date or datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+recent={(today-timedelta(days=i)).isoformat() for i in range(5)}
+worker=(src/'sw.js').read_text()
+old=re.search(r'(?s)const publicFiles = new Set\(\[(.*?)\]\.map\(path',worker)
+assert old
+files=set(re.findall(r"'\./([^']+)'",old[1]))
+assert all(re.fullmatch(r'[a-z0-9._-]+',n) and not n.startswith('.') for n in files)
+assert {'index.html','radar.html','relogios.html','edicoes.js'}<=files
+html={}; removed_pages=set(); expired_media=set(); kept_media=set()
+
+def image_names(root):
+ return {urlsplit(x['src']).path.removeprefix('./') for x in root.select('img[src]') if x['src'].startswith('./')}
+
+def page_status(node):
+ raw=node.get('data-published')
+ if not raw or not re.fullmatch(r'\d{4}-\d{2}-\d{2}',raw):raise ValueError('missing or invalid publication date')
+ date.fromisoformat(raw)
+ return raw in recent
+
+for n in sorted(files):
+ f=src/n
+ if not f.is_file() or f.is_symlink():raise ValueError(f'Unverified public asset: {n}')
+ if not n.endswith('.html'):continue
+ text=f.read_text(); parsed=BeautifulSoup(text,'html.parser'); m=parsed.select_one('main[data-editions]')
+ if not m:
+  html[n]=text;kept_media.update(image_names(parsed));continue
+ for node in m.select('.watch-item,.story,.edition-showcase'):
+  if not page_status(node):expired_media.update(image_names(node));node.decompose()
+ if m['data-editions']=='detail' and not m.select_one('.story'):
+  removed_pages.add(n);continue
+ kept_media.update(image_names(parsed)); html[n]=str(parsed)
+
+assets=files-removed_pages-(expired_media-kept_media)
+assert 'index.html' in html and 'radar.html' in html and 'relogios.html' in html
+out.mkdir(parents=True); (out/'.nojekyll').touch()
+for n in sorted(assets):
+ if n in html:(out/n).write_text(html[n])
+ else:shutil.copyfile(src/n,out/n)
+head=worker[:old.start(1)]; tail=worker[old.end(1):]
+worker=head+'\n  '+',\n  '.join(repr('./'+n) for n in ['./']+sorted(assets) if n!='./') + ',\n  \'./\',\n'+tail
+worker=worker.replace('v16-filtro-edicoes',f'v16-filtro-edicoes-{today.isoformat()}')
+(out/'sw.js').write_text(worker)
+print(f'{today.isoformat()}: {len(assets)+1} public files; {len(removed_pages)} individual expired or future pages removed.')
