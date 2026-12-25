@@ -208,12 +208,15 @@
 .portal-home .home-private .private-illustration{position:static;display:block;width:56px;height:auto;margin:8px auto 0;transform:rotate(-9deg);filter:drop-shadow(0 5px 7px #3a45592e)}
 
 /* Janela de cinco edições, partilhada por Radar e Relógios. */
-.editions-control{display:grid;gap:7px;margin:0 0 18px;padding:12px 0;border-bottom:1px solid #deded9;color:#262725}
+.editions-control{display:grid;gap:8px;margin:0 0 18px;padding:12px 0 6px;color:#262725}
 .editions-label{font-size:14px;font-weight:650}
-.editions-tabs{display:flex;align-items:center;gap:4px;overflow-x:auto;max-width:100%;padding:3px;scrollbar-width:thin;overscroll-behavior-inline:contain}
-.editions-tabs button{flex:0 0 auto;white-space:nowrap;min-height:44px;min-width:42px;padding:0 7px;border:0;border-radius:999px;background:#efeff2;color:#242427;font:inherit;font-size:clamp(11px,3.2vw,13px);font-weight:650;cursor:pointer}
-.editions-tabs button[aria-pressed=true]{background:#17382e;color:#fff}
-.editions-tabs button:focus-visible{outline:2px solid #235344;outline-offset:1px}
+.editions-tabs{display:flex;max-width:100%;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}
+.editions-tabs button{flex:1 0 44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:59px;padding:7px 0 9px;border:0;border-bottom:1px solid #d8d8dc;border-radius:0;background:transparent;color:#525257;white-space:nowrap;font:inherit;font-size:clamp(11px,3.2vw,13px);font-weight:550;cursor:pointer}
+.editions-tabs button[aria-pressed=true]{border-bottom:3px solid currentColor;padding-bottom:7px;color:#17382e;font-weight:750}
+.editions-tabs button:focus-visible{outline:2px solid #235344;outline-offset:-3px}
+.editions-tabs svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.editions-tabs button:hover{background:#f5f5f7;color:#17382e}}
+@media(min-width:769px){.editions-tabs button{flex:0 0 clamp(70px,8vw,94px)}.editions-tabs{border-bottom:1px solid #d8d8dc}.editions-tabs button{border-bottom-color:transparent}}
 .editions-status,.editions-empty{font-size:14px;color:#51534f}
 .editions-empty{margin:0 0 24px;padding:14px 16px;background:#f5f5f7;border-radius:12px}
 

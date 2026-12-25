@@ -49,7 +49,15 @@
   function renderTabs(){
     if(!tabs)return;
     const focused=tabs.contains(document.activeElement)?document.activeElement.dataset.editionDay:null;
-    const makeButton=(value,text)=>{const button=document.createElement('button');button.type='button';button.dataset.editionDay=value;button.textContent=text;button.setAttribute('aria-label',value?full.format(date(value)):'Todas as pautas dos últimos 5 dias');return button;};
+    const makeButton=(value,text)=>{
+      const button=document.createElement('button'); button.type='button'; button.dataset.editionDay=value;
+      const svgNS='http://www.w3.org/2000/svg', icon=document.createElementNS(svgNS,'svg');
+      icon.setAttribute('viewBox','0 0 24 24'); icon.setAttribute('aria-hidden','true'); icon.setAttribute('focusable','false');
+      const strokes=document.createElementNS(svgNS,'path');
+      strokes.setAttribute('d',value?'M15.5 3.5v4m-7-4v4M4 10h16M6 5.5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Zm2.5 9h.01m3.5 0h.01m3.5 0h.01M8.5 17.5h.01m3.5 0h.01':'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01');
+      icon.append(strokes); button.append(icon,text);
+      button.setAttribute('aria-label',value?full.format(date(value)):'Todas as pautas dos últimos 5 dias'); return button;
+    };
     tabs.replaceChildren(makeButton('','Todos'),...dates.map(d=>makeButton(d,label.format(date(d)))));markTabs();control.hidden=false;
     if(focused!==null)([...tabs.children].find(x=>x.dataset.editionDay===focused)||tabs.firstElementChild).focus({preventScroll:true});
   }
