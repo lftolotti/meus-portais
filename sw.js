@@ -1,8 +1,40 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v23-capas-fotograficas`;
+const cacheName = `${prefix}v24-materias-completas`;
 const publicFiles = new Set([
+  './materia-casio-cmk-100-titanio.webp',
+  './materia-citizen-disney-timeless-treasure.webp',
+  './materia-citizen-eco-drive-one-36.webp',
+  './materia-fossil-mickey-big-tic.webp',
+  './materia-ingersoll-mickey-smithsonian.webp',
+  './materia-jpw-jp003-cronografo.webp',
+  './materia-knot-cordovan-patina.webp',
+  './materia-kuoe-old-smith-reposicao-osaka.webp',
+  './materia-orient-bambino-36-sem-data.webp',
+  './materia-radar-acm-lojas.webp',
+  './materia-radar-adocao-zeroheight.webp',
+  './materia-radar-afm-auditoria.webp',
+  './materia-radar-browserstack-leitores-tela.webp',
+  './materia-radar-china-gbt37668.webp',
+  './materia-radar-cloudscape-escape-ordenacao.webp',
+  './materia-radar-en301549.webp',
+  './materia-radar-figma-diretrizes.webp',
+  './materia-radar-haia-tokens-formularios.webp',
+  './materia-radar-lbi-nbr.webp',
+  './materia-radar-meta-agentes.webp',
+  './materia-radar-migracao-fixa.webp',
+  './materia-radar-nys-mcp.webp',
+  './materia-radar-pl981-apps.webp',
+  './materia-radar-rubrica-gds.webp',
+  './materia-radar-smarthr-lint-formularios.webp',
+  './materia-radar-storybook-11.webp',
+  './materia-radar-strapi-foco-componentes.webp',
+  './materia-radar-wcag3.webp',
+  './materia-tag-f1-kith-molde.webp',
+  './materia-tag-f1-vintage-teste-vedacao.webp',
+  './materia-tag-solargraph-red-bull-10-anos.webp',
+
   './', './index.html', './radar.html', './relogios.html', './pautas-relogios.html', './relogios-mercado.html', './relogios-microbrands.html', './relogios-mickey.html', './relogios-formula-1.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
   './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js', './edicoes.js',
   './foto-seiko.webp', './foto-knot.webp', './foto-dennison.webp', './foto-citizen.webp', './foto-formula.webp', './foto-senna.webp',

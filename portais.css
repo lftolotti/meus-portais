@@ -274,3 +274,12 @@ body:has(.portal-filter-head) > .globalnav,.portal-filter-head{background:#fafaf
 .radar-detail-copy .radar-media-credit{font-size:12px;color:#5b5b62}
 .story[data-retrospective] .watch-stage img[height="1240"]{object-fit:cover;object-position:50% 74%}
 @media (max-width:360px){.watch-section .watch-edition .watch-caption{padding:18px}.watch-section .watch-edition .watch-caption :is(h2,h3){font-size:21px}}
+
+/* Same full-article control on both portals. */
+.story-complete{margin:6px 0;overflow-wrap:anywhere}
+.story-complete .radar-complete-label strong{color:inherit}
+.story-complete .radar-complete-body{font-size:clamp(16px,1.8vw,18px);line-height:1.62}
+.story-complete .radar-complete-body :is(h3,p,figure){margin-bottom:0}
+.story-illustration{display:grid;gap:9px;margin:8px 0 12px;border-radius:14px;overflow:hidden;min-width:0;background:#fff}
+.story-illustration img{display:block;width:100%;height:auto;max-height:510px;object-fit:contain;background:#fff}
+.story-illustration figcaption{padding:2px 12px 12px;font-size:13px;line-height:1.4;color:#404943}
