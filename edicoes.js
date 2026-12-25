@@ -66,7 +66,7 @@
     const next=sp.format(new Date());
     if(next!==today||first){
       today=next;const stamp=date(today).getTime();
-      dates=Array.from({length:5},(_,i)=>new Date(stamp-i*864e5).toISOString().slice(0,10));
+      dates=Array.from({length:5},(_,i)=>new Date(stamp-(4-i)*864e5).toISOString().slice(0,10));
       if(!dates.includes(selected))selected='';
       renderTabs();
       const target=render();if(first&&target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
