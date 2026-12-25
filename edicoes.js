@@ -15,7 +15,7 @@
   const dateMatches=x=>dates.includes(x.dataset.published)&&(!selected||selected===x.dataset.published);
   function render(){
     let matched=0,visible=0;
-    const target=group==='articles'&&location.hash?cards.find(x=>x.id===location.hash.slice(1)):null;
+    const target=group==='articles'&&location.hash?cards.find(x=>x.id===location.hash.slice(1)||x.dataset.previousId===location.hash.slice(1)):null;
     const missingTarget=group==='articles'&&location.hash&&(!target||!dateMatches(target));
     for(const item of dated){
       const isCard=cards.includes(item), dayOk=!missingTarget&&dateMatches(item);

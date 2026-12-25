@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v19-abas-crescentes`;
+const cacheName = `${prefix}v20-retrospectivas-portais`;
 const publicFiles = new Set([
   './', './index.html', './radar.html', './relogios.html', './pautas-relogios.html', './relogios-mercado.html', './relogios-microbrands.html', './relogios-mickey.html', './relogios-formula-1.html', './site.css', './portais.css', './portal-capa.svg', './radar.webp', './icone.svg',
   './icone-iphone.png', './icone-192.png', './icone-512.png', './manifest.json', './instalar.js', './filtros-relogios.js', './edicoes.js',
@@ -17,6 +17,21 @@ const publicFiles = new Set([
   './radar-acm-lojas.html', './radar-acm-lojas.webp',
   './radar-china-gbt37668.html', './radar-china-gbt37668.webp',
   './radar-browserstack-leitores-tela.html', './radar-browserstack-leitores-tela.webp',
+  './radar-strapi-foco-componentes.html', './radar-strapi-foco-componentes.webp',
+  './radar-cloudscape-escape-ordenacao.html', './radar-cloudscape-escape-ordenacao.webp',
+  './radar-haia-tokens-formularios.html', './radar-haia-tokens-formularios.webp',
+  './radar-smarthr-lint-formularios.html', './radar-smarthr-lint-formularios.webp',
+  './foto-retro-citizen-eco-drive-one-36.webp',
+  './foto-retro-jpw-jp003-cronografo.webp',
+  './foto-retro-citizen-disney-timeless-treasure.webp',
+  './foto-retro-tag-f1-kith-molde.webp',
+  './foto-retro-orient-bambino-36-sem-data.webp',
+  './foto-retro-knot-cordovan-patina.webp',
+  './foto-retro-tag-solargraph-red-bull-10-anos.webp',
+  './foto-retro-casio-cmk-100-titanio.webp',
+  './foto-retro-kuoe-old-smith-reposicao-osaka.webp',
+  './foto-retro-ingersoll-mickey-smithsonian.webp',
+  './foto-retro-tag-f1-vintage-teste-vedacao.webp',
 ].map(path => new URL(path, scope).href));
 
 self.addEventListener('install', event => {
