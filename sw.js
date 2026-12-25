@@ -1,8 +1,17 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v25-revisao-acessibilidade`;
+const cacheName = `${prefix}v26-relogios-25-dezembro`;
 const publicFiles = new Set([
+  './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
+  './capa-ed25-bradley-mickey-cabeca-movel.webp',
+  './capa-ed25-tag-f1-calibre-5-calibre-16-o-que-mudou.webp',
+  './capa-ed25-tissot-gentleman-38-azul.webp',
+  './foto-ed25-barkoutsiders-naval-watch-howl003.webp',
+  './foto-ed25-bradley-mickey-cabeca-movel.webp',
+  './foto-ed25-tag-f1-calibre-5-calibre-16-o-que-mudou.webp',
+  './foto-ed25-tissot-gentleman-38-azul.webp',
+
   './materia-casio-cmk-100-titanio.webp',
   './materia-citizen-disney-timeless-treasure.webp',
   './materia-citizen-eco-drive-one-36.webp',
