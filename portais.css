@@ -238,3 +238,18 @@ main[data-editions] > :is(.editions-control,.editions-empty), main[data-editions
 [data-radar-art="haia-tokens-formularios"]{--cover:#6b4039;--badge:color-mix(in srgb,#6b4039 78%,#fff)}
 [data-radar-art="smarthr-lint-formularios"]{--cover:#4b522e;--badge:color-mix(in srgb,#4b522e 78%,#fff)}
 .watch-retro-meta{color:var(--cover-muted);font-size:14px;margin-top:12px}
+
+/* Os dois portais: título, datas e categorias no mesmo cabeçalho claro. */
+body:has(.portal-filter-head) > .globalnav,.portal-filter-head{background:#fafafc;color:var(--text)}
+.portal-filter-head .watch-intro,.portal-filter-rail{width:var(--content);margin-inline:auto;padding:clamp(27px,4vw,48px) 0 clamp(17px,3vw,27px)}
+.portal-filter-head .editions-control-minimal{margin:10px 0 0;padding:0;width:100%}
+.portal-filter-head .editions-tabs button{min-height:44px;padding-block:5px 7px}
+.portal-filter-head .editions-tabs button[aria-pressed=true]{padding-bottom:5px}
+.portal-filter-head .chapter-nav,.portal-filter-head .radar-themes{margin:14px 0 0;width:100%}
+.portal-filter-head .radar-themes a{background:#ececf0}
+.radar-intro-with-filter{width:100%;padding:0}
+.radar-intro-body{width:var(--content);margin:0 auto;padding:14px 0 clamp(20px,3vw,36px)}
+.radar-intro-body .radar-title .lede{margin-top:0}
+.radar-intro-body .radar-title .edition{margin-top:8px}
+.portal-filter-head + .editions-empty{margin-top:18px}
+.portal-filter-head ~ .edition-showcase{margin-top:20px}

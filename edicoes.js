@@ -36,8 +36,12 @@
     const themes=main.querySelector('.radar-themes');
     if(themes)themes.hidden=![...themes.querySelectorAll('a')].some(a=>!a.hidden);
     const edition=main.querySelector('.radar-intro .edition time');
-    if(edition){const latest=cards.filter(dateMatches).map(x=>x.dataset.published).sort().at(-1);
-      edition.parentElement.hidden=!latest;if(latest){edition.dateTime=latest;edition.textContent=full.format(date(latest));}}
+    if(edition){const matching=cards.filter(dateMatches), latest=matching.map(x=>x.dataset.published).sort().at(-1);
+      edition.parentElement.hidden=!latest;if(latest){
+        const retro=matching.filter(x=>x.dataset.published===latest).every(x=>x.dataset.retrospective==='true');
+        const prefix=edition.previousSibling;if(prefix?.nodeType===Node.TEXT_NODE)prefix.textContent=retro?'Retrospectiva de ':'Edição de ';
+        edition.dateTime=latest;edition.textContent=full.format(date(latest));
+      }}
     if(empty)empty.hidden=matched!==0;
     if(status)status.textContent=visible?`${visible} ${visible===1?'pauta disponível':'pautas disponíveis'}`:'';
     main.dispatchEvent(new Event('editionfilterchange',{bubbles:true}));
@@ -51,11 +55,13 @@
     const focused=tabs.contains(document.activeElement)?document.activeElement.dataset.editionDay:null;
     const makeButton=(value,text)=>{
       const button=document.createElement('button'); button.type='button'; button.dataset.editionDay=value;
+      if(control.classList.contains('editions-control-minimal')){button.textContent=text;}else{
       const svgNS='http://www.w3.org/2000/svg', icon=document.createElementNS(svgNS,'svg');
       icon.setAttribute('viewBox','0 0 24 24'); icon.setAttribute('aria-hidden','true'); icon.setAttribute('focusable','false');
       const strokes=document.createElementNS(svgNS,'path');
       strokes.setAttribute('d',value?'M15.5 3.5v4m-7-4v4M4 10h16M6 5.5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Zm2.5 9h.01m3.5 0h.01m3.5 0h.01M8.5 17.5h.01m3.5 0h.01':'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01');
       icon.append(strokes); button.append(icon,text);
+      }
       button.setAttribute('aria-label',value?full.format(date(value)):'Todas as pautas dos últimos 5 dias'); return button;
     };
     tabs.replaceChildren(makeButton('','Todos'),...dates.map(d=>makeButton(d,label.format(date(d)))));markTabs();control.hidden=false;
