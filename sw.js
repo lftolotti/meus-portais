@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v24-materias-completas`;
+const cacheName = `${prefix}v25-revisao-acessibilidade`;
 const publicFiles = new Set([
   './materia-casio-cmk-100-titanio.webp',
   './materia-citizen-disney-timeless-treasure.webp',

@@ -283,3 +283,7 @@ body:has(.portal-filter-head) > .globalnav,.portal-filter-head{background:#fafaf
 .story-illustration{display:grid;gap:9px;margin:8px 0 12px;border-radius:14px;overflow:hidden;min-width:0;background:#fff}
 .story-illustration img{display:block;width:100%;height:auto;max-height:510px;object-fit:contain;background:#fff}
 .story-illustration figcaption{padding:2px 12px 12px;font-size:13px;line-height:1.4;color:#404943}
+
+/* Story badges keep a clear text contrast across all cover palettes. */
+.story-banner .watch-item-kind{background:#f4f2ee;color:#252422}
+.story:target:focus-visible>.story-banner{outline:2px solid #1f5d51;outline-offset:4px}

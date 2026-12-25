@@ -3,6 +3,11 @@
 for (const section of document.querySelectorAll('.watch-section')) {
   const track = section.querySelector('.watch-edition');
   if (!track) continue;
+  if(track.matches('div[aria-label]')){
+    track.setAttribute('role','group');
+    const heading=section.querySelector('.section-title h2');
+    if(heading)track.setAttribute('aria-label', `Pautas da seção: ${heading.textContent.trim()}`);
+  }
   const pager = section.querySelector('.watch-pager');
   const medium = window.matchMedia('(min-width:48rem)');
   let visible = [], page = 0;
@@ -10,6 +15,7 @@ for (const section of document.querySelectorAll('.watch-section')) {
     if (!pager) return;
     const canScroll = track.scrollWidth - track.clientWidth > 5;
     pager.hidden = visible.length < 2 || !canScroll;
+    if(track.matches('div[role=group]'))track.tabIndex=canScroll?0:-1;
     if (pager.hidden) return;
     const bounds = track.getBoundingClientRect();
     const padding = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
@@ -28,12 +34,15 @@ for (const section of document.querySelectorAll('.watch-section')) {
     updatePager();
   };
   if (pager) {
-    for (const button of pager.querySelectorAll('button')) button.addEventListener('click', () => {
+    for (const button of pager.querySelectorAll('button')) {
+      if(track.id)button.setAttribute('aria-controls',track.id);
+      button.addEventListener('click', () => {
       const direction = Number(button.dataset.direction);
       const next = visible[Math.min(visible.length - 1, Math.max(0, page + direction))];
       const first = visible[0];
       track.scrollTo({left: next.offsetLeft - first.offsetLeft, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
-    });
+      });
+    }
     track.addEventListener('scroll', updatePager, {passive:true});
     medium.addEventListener('change', updatePager);
     new ResizeObserver(updatePager).observe(track);
