@@ -308,3 +308,16 @@ body:has(.portal-filter-head) > .globalnav,.portal-filter-head{background:#fafaf
 .portal-private-card.portal-private-preview{background:#f3f3f7;color:#565a65;cursor:default}
 .portal-private-preview .portal-private-icon{background:#e8e9f0;color:#5d6578}
 .portal-private-soon{grid-column:2;grid-row:1;justify-self:end;font-size:11px;line-height:1.2;font-weight:650;color:#5b606d;white-space:nowrap}
+
+.portal-home .promotion-grid .portal-private-featured{gap:12px}
+.portal-private-feature{display:grid;grid-template-rows:minmax(42px,auto) auto minmax(35px,auto) auto;justify-items:center;align-items:center;gap:8px;text-align:center;min-width:0;padding:16px 9px 17px;border-radius:20px;color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:filter .18s ease}
+.portal-private-feature.private-watch{background:radial-gradient(ellipse at 52% 54%,#365784 0%,#1a3455 78%)}
+.portal-private-feature.private-health{background:radial-gradient(ellipse at 52% 54%,#925266 0%,#492947 84%)}
+a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness(1.075)}
+.portal-private-feature:focus-visible{outline:3px solid #377be2;outline-offset:3px}
+.portal-private-feature h2{max-width:8.6em;margin:0;color:#fff;font-size:clamp(18px,4vw,28px);font-weight:700;letter-spacing:-.037em;line-height:1.05;text-wrap:balance}
+.portal-private-art{width:min(100%,250px);display:block;aspect-ratio:4/3}.portal-private-art svg{width:100%;height:100%;display:block}
+.portal-private-feature p{margin:0;max-width:11.5em;color:#f4f4fb;font-size:clamp(12px,2.4vw,16px);line-height:1.2;text-wrap:balance}
+.portal-private-pill{display:grid;align-items:center;min-height:36px;padding:0 15px;border-radius:999px;background:#f8fbff;color:#122844;font-size:13px;font-weight:650;white-space:nowrap}
+.private-health .portal-private-pill{background:#633f5d;color:#f5e3ef;border:1px solid #c899b1}
+@media(min-width:670px){.portal-private-feature{gap:14px;padding:27px 18px 24px;grid-template-rows:minmax(56px,auto) auto minmax(38px,auto) auto}.portal-private-feature h2{max-width:none}.portal-private-pill{min-height:41px}}
