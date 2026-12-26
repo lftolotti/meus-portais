@@ -287,3 +287,24 @@ body:has(.portal-filter-head) > .globalnav,.portal-filter-head{background:#fafaf
 /* Story badges keep a clear text contrast across all cover palettes. */
 .story-banner .watch-item-kind{background:#f4f2ee;color:#252422}
 .story:target:focus-visible>.story-banner{outline:2px solid #1f5d51;outline-offset:4px}
+
+/* A single filtered card uses the full content rail; carousel cards keep their own width. */
+.watch-section .watch-edition:not(.has-more){
+  grid-template-columns:minmax(0,1fr);
+  margin-inline:var(--edge);
+  padding-inline:0;
+}
+.watch-section .watch-edition:not(.has-more) .watch-feature{max-width:none}
+
+/* Compact entry into private portals; visual space is reserved only for a working destination. */
+.portal-home .promotion-grid .portal-private-rail{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:var(--content);margin-inline:auto;padding:0;text-align:left;background:none;min-height:0;align-self:start;overflow:visible}
+.portal-home .promotion-grid .portal-private-rail.portal-private-duo{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portal-private-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;min-height:80px;padding:14px 16px;border-radius:22px;background:#f2f2f7;color:#191c25;text-decoration:none}
+.portal-private-card:hover{text-decoration:none;background:#ebeef6}
+.portal-private-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#e6ebf8;color:#2252a8}
+.portal-private-icon svg{width:23px;height:23px}.portal-private-arrow{width:18px;height:18px;color:#536079}
+.portal-private-card h2{font-size:clamp(17px,3.6vw,21px);line-height:1.14;letter-spacing:-.025em;font-weight:670;text-wrap:balance}
+.portal-private-duo .portal-private-card{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:13px}.portal-private-duo .portal-private-card h2{grid-column:1 / -1;grid-row:2}.portal-private-duo .portal-private-arrow{grid-column:2;grid-row:1}
+.portal-private-card.portal-private-preview{background:#f3f3f7;color:#565a65;cursor:default}
+.portal-private-preview .portal-private-icon{background:#e8e9f0;color:#5d6578}
+.portal-private-soon{grid-column:2;grid-row:1;justify-self:end;font-size:11px;line-height:1.2;font-weight:650;color:#5b606d;white-space:nowrap}
