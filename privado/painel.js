@@ -15,7 +15,6 @@ const dims=[
  {key:'watchKind',name:'Tipo',source:'pedido-tipo'},
  {key:'caseShape',name:'Formato',source:'pedido-formato'},
  {key:'caseMm',name:'Caixa',bounds:[36,40,44]},
- {key:'lugToLugMm',name:'Lug-to-lug',bounds:[42,46,50]},
 ];
 const filters=new Map();
 const opt=(label,value)=>{const node=el('option','',label);node.value=value;return node;};
@@ -99,7 +98,7 @@ function showDetail(p){
  $('#valuation-note').textContent=valued(p)?(live?([p.updated,p.estimateSource,p.range?rangeNote:null].filter(Boolean).join(' · ')||'Estimativa sem data informada'):`${p.updated} · Demonstração`):'Nenhuma avaliação cadastrada.';
  const facet=(field,value)=>value?document.querySelector(`#${field} option[value="${CSS.escape(String(value))}"]`)?.textContent:null;
  const mm=x=>Number.isFinite(x)&&x>0?`${x.toLocaleString('pt-BR')} mm`:null;
- const facts=[['Referência',p.ref],['Tamanho da caixa',mm(p.caseMm)],['Lug-to-lug (ponta a ponta)',mm(p.lugToLugMm)],['Largura entre asas',mm(p.lugWidthMm)],['Tipo de movimento',facet('pedido-movimento',p.movementType)],['Tipo de relógio',facet('pedido-tipo',p.watchKind)],['Formato',facet('pedido-formato',p.caseShape)],['Ano',p.year],['Valor pago',Number.isFinite(p.paid)?exactMoney.format(p.paid):null],['Diâmetro',p.size],['Movimento',p.movement],...(Array.isArray(p.specs)?p.specs.filter(pair=>Array.isArray(pair)&&pair.length===2):[])];
+ const facts=[['Referência',p.ref],['Tamanho da caixa',mm(p.caseMm)],['Lug (entre asas)',mm(p.lugWidthMm)],['Tipo de movimento',facet('pedido-movimento',p.movementType)],['Tipo de relógio',facet('pedido-tipo',p.watchKind)],['Formato',facet('pedido-formato',p.caseShape)],['Ano',p.year],['Valor pago',Number.isFinite(p.paid)?exactMoney.format(p.paid):null],['Diâmetro',p.size],['Movimento',p.movement],...(Array.isArray(p.specs)?p.specs.filter(pair=>Array.isArray(pair)&&pair.length===2&&typeof pair[0]==='string'&&!/^(?:lug(?:[^a-z0-9]*to[^a-z0-9]*lug)?\b|largura\s+entre\s+asas\b)/.test(normalized(pair[0].trim()))):[])];
  $('#specs').replaceChildren(...facts.filter(([,v])=>v!==null&&v!==undefined&&v!=='').map(([k,v])=>row(k,String(v))));
  const links=$('#pricing-sources');links.replaceChildren();
  for (const item of Array.isArray(p.comparables)?p.comparables:[]) {
@@ -249,7 +248,7 @@ function mountRequests(api){
   e.preventDefault();if(active)return;
   const reference=$('#pedido-ref').value.trim(), brand=$('#pedido-marca').value.trim();
   const dims=n=>Number.isFinite(n.valueAsNumber)?n.valueAsNumber:null;
-  const extra={caseMm:dims($('#pedido-caixa')),lugToLugMm:dims($('#pedido-lug')),movementType:$('#pedido-movimento').value||null,watchKind:$('#pedido-tipo').value||null,caseShape:$('#pedido-formato').value||null};
+  const extra={caseMm:dims($('#pedido-caixa')),lugWidthMm:dims($('#pedido-largura-lug')),movementType:$('#pedido-movimento').value||null,watchKind:$('#pedido-tipo').value||null,caseShape:$('#pedido-formato').value||null};
   const values=JSON.stringify([reference,brand,extra]);
   if(reference.length<2||reference.length>64||brand.length>48){announcement.textContent='Confira a referência e a marca.';return;}
   if(!draftStamp||draftStamp.values!==values)draftStamp={values,id:crypto.randomUUID()};

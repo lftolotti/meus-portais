@@ -99,7 +99,7 @@ function moneyMinor(value,currency){
 function toPiece(record){
  if(!record||!/^watch-[a-z0-9-]{3,74}$/.test(record.id)||!Number.isInteger(record.version)||record.version<1||![record.brand,record.name,record.ref].every(t=>typeof t==='string'&&t.length>0))throw Error('data');
  const compared=(Array.isArray(record.comparables)?record.comparables:[]).map(c=>({label:[c.source,kinds[c.kind]||'Preço de referência',shortDate(c.eventDate??c.checkedDate)].filter(Boolean).join(' · '),displayPrice:moneyMinor(c.amountMinor,c.currency),url:c.url}));
- return {id:record.id,version:record.version,brand:record.brand,name:record.name,ref:record.ref,year:record.year,paid:Number.isSafeInteger(record.paidCents)?record.paidCents/100:null,estimate:Number.isSafeInteger(record.estimateCents)?record.estimateCents/100:null,updated:shortDate(record.estimatedAt),estimateSource:record.estimateSource,specs:record.specs,caseMm:record.caseMm,lugToLugMm:record.lugToLugMm,lugWidthMm:record.lugWidthMm,movementType:record.movementType,watchKind:record.watchKind,caseShape:record.caseShape,comparables:compared,marketNote:'Anúncios, preços de varejo e lances têm naturezas diferentes. Não foram usados para recalcular a estimativa.'};
+ return {id:record.id,version:record.version,brand:record.brand,name:record.name,ref:record.ref,year:record.year,paid:Number.isSafeInteger(record.paidCents)?record.paidCents/100:null,estimate:Number.isSafeInteger(record.estimateCents)?record.estimateCents/100:null,updated:shortDate(record.estimatedAt),estimateSource:record.estimateSource,specs:record.specs,caseMm:record.caseMm,lugWidthMm:record.lugWidthMm,movementType:record.movementType,watchKind:record.watchKind,caseShape:record.caseShape,comparables:compared,marketNote:'Anúncios, preços de varejo e lances têm naturezas diferentes. Não foram usados para recalcular a estimativa.'};
 }
 async function records(gql){
  const out=await gql('query PrivateWatchCatalog { collectionCatalog }');
@@ -170,7 +170,7 @@ if (self === top) {
       timeout=setTimeout(()=>lock(),9*60*1000);
       const gql=query(token,signal);
       const payload={pieces:await records(gql),live:true,requestApi:watchApi(gql,signal)};
-      const [{montarPainel},{mostrarPainel}]=await Promise.all([import('./estrutura.js?v=colecao-real-1'),import('./painel.js?v=colecao-real-1')]);
+      const [{montarPainel},{mostrarPainel}]=await Promise.all([import('./estrutura.js?v=colecao-lug-3'),import('./painel.js?v=colecao-lug-3')]);
       if(!signal.aborted && !document.hidden) {
         panel.replaceChildren(montarPainel());
         mostrarPainel(payload);
