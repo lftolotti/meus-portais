@@ -35,7 +35,8 @@ async function start(setup = false) {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
   const to = new URL('/oauth2/authorize', auth);
   const params = {client_id:client,redirect_uri:callback,response_type:'code',scope:setup?'openid':'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login'};
-  if (!setup) Object.assign(params,{acr_values:'urn:cognito:loa:3',max_age:'0'});
+  // Registration uses only openid; the normal Collection gate keeps ACR3 and a platform passkey.
+  Object.assign(params,{acr_values:setup?'urn:cognito:loa:1':'urn:cognito:loa:3',max_age:'0'});
   to.search = new URLSearchParams(params);
   location.assign(to);
 }
