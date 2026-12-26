@@ -73,9 +73,25 @@ if qa_shell.exists():
   file=qa_shell/name
   if not file.is_file() or file.is_symlink():raise ValueError(f'Unverified QA shell file: {name}')
   shutil.copyfile(file,out/'colecao-qa'/name)
+# Temporary isolated preview; keep it outside both current collection shells and the service worker.
+fluxo_archive=src/'colecao-fluxo-qa.zip'
+if fluxo_archive.exists():
+ from zipfile import ZipFile
+ from stat import S_ISREG
+ fluxo_files=set(auth_shell_files)|{'cadastro.js'}
+ if not fluxo_archive.is_file() or fluxo_archive.is_symlink() or fluxo_archive.stat().st_size>250000:
+  raise ValueError('Unverified isolated preview archive')
+ with ZipFile(fluxo_archive) as archive:
+  entries=archive.infolist()
+  if len(entries)!=len(fluxo_files) or {e.filename for e in entries}!=fluxo_files or any(e.file_size>200000 or not S_ISREG(e.external_attr>>16) for e in entries):
+   raise ValueError('Unexpected isolated preview archive contents')
+  (out/'colecao-fluxo-qa').mkdir()
+  for name in sorted(fluxo_files):
+   (out/'colecao-fluxo-qa'/name).write_bytes(archive.read(name))
 head=worker[:old.start(1)]; tail=worker[old.end(1):]
 worker=head+'\n  '+',\n  '.join(repr('./'+n) for n in ['./']+sorted(assets) if n!='./') + ',\n  \'./\',\n'+tail
 worker, count = re.subn(r'(const cacheName = `\$\{prefix\}[^`]+)(`;)', lambda m: m[1]+'-'+today.isoformat()+m[2], worker, count=1)
 assert count==1, 'Missing versioned service-worker cache'
 (out/'sw.js').write_text(worker)
 print(f'{today.isoformat()}: {len(assets)+1} public files; {len(removed_pages)} individual expired or future pages removed.')
+
