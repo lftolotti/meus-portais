@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v27-home-coesa`;
+const cacheName = `${prefix}v28-home-espaco`;
 const publicFiles = new Set([
   './home-relogios-coeso.webp',
   './home-colecao-coeso.webp',
@@ -76,12 +76,16 @@ const publicFiles = new Set([
   './foto-retro-kuoe-old-smith-reposicao-osaka.webp',
   './foto-retro-ingersoll-mickey-smithsonian.webp',
   './foto-retro-tag-f1-vintage-teste-vedacao.webp',
-].map(path => new URL(path, scope).href));
+ ].map(path => new URL(path, scope).href));
+// Exact versioned stylesheet used by Home, also available offline.
+const homeStylesheet = new URL('./portais.css?v=home-espaco-12', scope).href;
+publicFiles.add(homeStylesheet);
+const homeFresh = new Set([scope.href, new URL('./index.html', scope).href, homeStylesheet]);
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(
     Array.from(publicFiles, url => new Request(url, { cache: 'reload', credentials: 'omit' }))
-  )));
+  )).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
@@ -104,7 +108,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
     try {
-      const response = await fetch(request);
+      const response = await fetch(request, homeFresh.has(key) ? { cache: 'no-cache' } : undefined);
       if (response.ok && !response.redirected && response.url.split('#', 1)[0] === key) {
         try { await cache.put(key, response.clone()); } catch (_) { /* Network still works. */ }
       }
