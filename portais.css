@@ -344,3 +344,20 @@ a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness
 .portal-home .home-coesa .private-editorial-health .editorial-pill{color:var(--home-wine);background:#f7ece8;border:1px solid #9c586666}
 .portal-home .home-coesa a.private-editorial:hover{text-decoration:none;color:#172e48}.portal-home .home-coesa a.private-editorial:focus-visible{outline:3px solid #1a426a;outline-offset:-3px}
 @media(min-width:740px){.portal-home .home-coesa .home-watch img,.portal-home .home-coesa .home-radar img{max-height:580px}.portal-home .home-coesa .home-watch>.promotion-copy,.portal-home .home-coesa .home-radar>.promotion-copy{padding-top:45px}.portal-home .home-coesa .private-editorial{padding:25px 14px 21px}.portal-home .home-coesa .private-editorial .editorial-pill{min-height:42px;font-size:15px}}
+
+[data-radar-art="decidim-design-system-v1"] .watch-stage{background:#eaf2ed}
+[data-radar-art="decidim-design-system-v1"] .watch-stage img{object-fit:contain;transform:none}
+
+[data-radar-art="polonia-acessibilidade-telecom"] .watch-stage{background:#f7f0e5}
+[data-radar-art="polonia-acessibilidade-telecom"] .watch-stage img{object-fit:contain;transform:none}
+
+.radar-editorial-figure{margin:0}.radar-editorial-figure figcaption{display:grid;gap:4px;padding-top:8px;color:var(--muted);font-size:13px;line-height:1.45}.radar-editorial-figure figcaption a{text-decoration:underline}
+
+[data-radar-art="decidim-design-system-v1"]{--cover:#0e5749;--badge:color-mix(in srgb,#0e5749 78%,#fff);--radar-paper:#eaf2ed;--radar-ink:#0e5749}
+[data-radar-art="decidim-design-system-v1"] .watch-stage::after{display:none}
+
+[data-radar-art="polonia-acessibilidade-telecom"]{--cover:#713a18;--badge:color-mix(in srgb,#713a18 78%,#fff);--radar-paper:#f7f0e5;--radar-ink:#713a18}
+[data-radar-art="polonia-acessibilidade-telecom"] .watch-stage::after{display:none}
+
+.radar-editorial-figure figcaption{color:var(--cover-muted);padding-bottom:14px}.radar-editorial-figure figcaption a{color:inherit;text-underline-offset:3px}
+.radar-main .watch-item:is([data-radar-art="decidim-design-system-v1"],[data-radar-art="polonia-acessibilidade-telecom"]) .watch-caption :is(h3,.watch-item-kind){color:var(--radar-ink)}

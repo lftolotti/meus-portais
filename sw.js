@@ -85,6 +85,10 @@ const publicFiles = new Set([
   './foto-retro-kuoe-old-smith-reposicao-osaka.webp',
   './foto-retro-ingersoll-mickey-smithsonian.webp',
   './foto-retro-tag-f1-vintage-teste-vedacao.webp',
+  './radar-decidim-design-system-v1.html',
+  './radar-decidim-migracao.png',
+  './radar-polonia-acessibilidade-telecom.html',
+  './radar-polonia-atendimento.png',
 ].map(path => new URL(path, scope).href));
 // Exact versioned stylesheet used by Home, also available offline.
 const homeStylesheet = new URL('./portais.css?v=home-espaco-secoes', scope).href;
