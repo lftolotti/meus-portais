@@ -27,8 +27,6 @@ const prefs = $('lembrar-email'), email = $('email-do-aparelho'), confirmEmail =
 const enter = $('entrar'), leave = $('fechar-colecao'), status = $('mensagem'), shell = $('entrada'), panel = $('sessao');
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const random = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
-// IDs refer only to mock records in the dedicated pilot, never to actual inventory.
-const pictures = new Map([[1,['MERIDIANO']], [2,['LINHA_NORTE']], [3,['CARTIER_LATERAL', 'CARTIER_FRONTAL']]]);
 let active, timeout;
 const urls = new Set();
 function lock(message = 'Conteúdo com acesso restrito.') {
@@ -67,7 +65,7 @@ async function start(hint) {
   sessionStorage.setItem(key, JSON.stringify({state, verifier, at}));
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
   const to = new URL('/oauth2/authorize', auth);
-  const params = {client_id:client,redirect_uri:callback,response_type:'code',scope:'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login',acr_values:'urn:cognito:loa:3',max_age:'0'};
+  const params = {client_id:client,redirect_uri:callback,response_type:'code',scope:'openid collection/read collection/write',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login',acr_values:'urn:cognito:loa:3',max_age:'0'};
   if (isEmail(hint)) params.login_hint = hint;
   to.search = new URLSearchParams(params);
   location.replace(to);
@@ -91,24 +89,47 @@ function query(token, signal) { return async (document,variables={}) => {
   if(!result.data || result.errors?.length)throw Error('data');
   return result.data;
 }; }
-async function records(gql, signal){
-  const out=await gql('query PrivateCatalog { recordsJson }');
-  const payload=JSON.parse(out.recordsJson);
-  if(!Array.isArray(payload?.pieces) || payload.pieces.length>10 || !Array.isArray(payload.sampleSeries) || payload.sampleSeries.length!==12 || !payload.sampleSeries.every(Number.isFinite) || !Number.isFinite(payload.seriesBasis)) throw Error('data');
-  async function photo(id) {
-    if(!id)return undefined;
-    const {photo}=await gql('query PrivatePhoto($id: DemoPhoto!) { photo(id:$id) { mime base64 } }',{id});
-    if(signal.aborted)throw Error('aborted');
-    if(!photo || !['image/jpeg','image/png','image/webp'].includes(photo.mime) || typeof photo.base64!=='string' || photo.base64.length>230000)throw Error('data');
-    const newUrl=URL.createObjectURL(new Blob([Uint8Array.from(atob(photo.base64),c=>c.charCodeAt(0))],{type:photo.mime}));
-    urls.add(newUrl); return newUrl;
-  }
-  const pieces=[];
-  for (const record of payload.pieces) {
-    const p=pictures.get(record.id) || [];
-    pieces.push({...record, image:await photo(p[0]), front:await photo(p[1])});
-  }
-  return {pieces,sampleSeries:payload.sampleSeries,seriesBasis:payload.seriesBasis};
+const kinds={active_ask:'Anúncio ativo',manufacturer_retail:'Preço oficial de varejo',auction_hammer:'Lance final, sem taxas'};
+const shortDate=iso=>typeof iso==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(iso)?iso.split('-').reverse().join('/'):null;
+function moneyMinor(value,currency){
+ if(!Number.isSafeInteger(value)||!/^([A-Z]{3})$/.test(currency))return '';
+ const format=new Intl.NumberFormat('pt-BR',{style:'currency',currency});
+ return format.format(value/(10**format.resolvedOptions().maximumFractionDigits));
+}
+function toPiece(record){
+ if(!record||!/^watch-[a-z0-9-]{3,74}$/.test(record.id)||!Number.isInteger(record.version)||record.version<1||![record.brand,record.name,record.ref].every(t=>typeof t==='string'&&t.length>0))throw Error('data');
+ const compared=(Array.isArray(record.comparables)?record.comparables:[]).map(c=>({label:[c.source,kinds[c.kind]||'Preço de referência',shortDate(c.eventDate??c.checkedDate)].filter(Boolean).join(' · '),displayPrice:moneyMinor(c.amountMinor,c.currency),url:c.url}));
+ return {id:record.id,version:record.version,brand:record.brand,name:record.name,ref:record.ref,year:record.year,paid:Number.isSafeInteger(record.paidCents)?record.paidCents/100:null,estimate:Number.isSafeInteger(record.estimateCents)?record.estimateCents/100:null,updated:shortDate(record.estimatedAt),estimateSource:record.estimateSource,specs:record.specs,caseMm:record.caseMm,lugToLugMm:record.lugToLugMm,lugWidthMm:record.lugWidthMm,movementType:record.movementType,watchKind:record.watchKind,caseShape:record.caseShape,comparables:compared,marketNote:'Anúncios, preços de varejo e lances têm naturezas diferentes. Não foram usados para recalcular a estimativa.'};
+}
+async function records(gql){
+ const out=await gql('query PrivateWatchCatalog { collectionCatalog }');
+ const payload=JSON.parse(out.collectionCatalog);
+ if(!Array.isArray(payload)||payload.length>200||!payload.every(x=>typeof x==='string'))throw Error('data');
+ return payload.map(x=>toPiece(JSON.parse(x))).sort((a,b)=>a.brand.localeCompare(b.brand,'pt-BR')||a.name.localeCompare(b.name,'pt-BR'));
+}
+function watchApi(gql,signal){
+ const generationUrls=new Set();
+ const accepted=(payload,key)=>{if(!payload[key]?.accepted)throw Error('not-saved');};
+ async function review(item){
+  if(item.status!=='AGUARDA_CONFIRMACAO'||typeof item.reviewVersion!=='string')return item;
+  const {collectionReviewPhoto:p}=await gql('query ReviewPhoto($id: ID!, $version: String!) { collectionReviewPhoto(id:$id,reviewVersion:$version){ mime base64 } }',{id:item.id,version:item.reviewVersion});
+  if(signal.aborted||!p||p.mime!=='image/webp'||typeof p.base64!=='string'||p.base64.length>220000)throw Error('photo');
+  const u=URL.createObjectURL(new Blob([Uint8Array.from(atob(p.base64),c=>c.charCodeAt(0))],{type:p.mime}));
+  urls.add(u);generationUrls.add(u);return {...item,preview:u};
+ }
+ return {
+  async list(){
+   const {collectionRequests:list}=await gql('query OwnerRequests { collectionRequests { id reference brand status reviewVersion candidate } }');
+   if(!Array.isArray(list)||list.length>200)throw Error('data');
+   generationUrls.forEach(url=>{URL.revokeObjectURL(url);urls.delete(url);});generationUrls.clear();
+   const output=[];for(const item of list){try{output.push(await review(item));}catch{output.push(item);}}
+   return output;
+  },
+  async create(input){accepted(await gql('mutation CreateRequest($input:CreateCollectionRequest!) { createCollectionRequest(input:$input){ accepted } }',{input}),'createCollectionRequest');},
+  async decide(input){accepted(await gql('mutation DecideRequest($input:DecideCollectionRequest!) { decideCollectionRequest(input:$input){ accepted } }',{input}),'decideCollectionRequest');},
+  async remove(input){accepted(await gql('mutation RemoveWatch($input:RemoveCollectionWatch!) { removeCollectionWatch(input:$input){ accepted } }',{input}),'removeCollectionWatch');},
+  reload:()=>records(gql),
+ };
 }
 if (self === top) {
   enter.addEventListener('click',begin);
@@ -147,8 +168,9 @@ if (self === top) {
       const token=await exchange(args.get('code'),args.get('state'),signal);
       if (signal.aborted) throw Error("aborted");
       timeout=setTimeout(()=>lock(),9*60*1000);
-      const payload=await records(query(token,signal),signal);
-      const [{montarPainel},{mostrarPainel}]=await Promise.all([import('./estrutura.js'),import('./painel.js')]);
+      const gql=query(token,signal);
+      const payload={pieces:await records(gql),live:true,requestApi:watchApi(gql,signal)};
+      const [{montarPainel},{mostrarPainel}]=await Promise.all([import('./estrutura.js?v=colecao-real-1'),import('./painel.js?v=colecao-real-1')]);
       if(!signal.aborted && !document.hidden) {
         panel.replaceChildren(montarPainel());
         mostrarPainel(payload);

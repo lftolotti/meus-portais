@@ -1,15 +1,63 @@
 'use strict';
-export function mostrarPainel({pieces, sampleSeries, seriesBasis}) {
+export function mostrarPainel({pieces, sampleSeries, seriesBasis, live = false, requestApi = null}) {
 const presets=[['#dce7ee','#164361','#c7d6df'],['#e9e1d3','#173f39','#e1ca94'],['#ede1de','#561f31','#e6bcb0'],['#e5e5e9','#394254','#b8c3d4']];
 const $=(s)=>document.querySelector(s), format=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}), pct=new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1,signDisplay:'exceptZero'});
-const money=(val)=>val===null?'Não informado':format.format(val);
+const money=(val)=>!Number.isFinite(val)?'Não informado':format.format(val);
+const hasHistory=Array.isArray(sampleSeries)&&sampleSeries.length===12&&sampleSeries.every(Number.isFinite)&&Number.isFinite(seriesBasis)&&seriesBasis>0;
 const exactMoney=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const compactDate=(date)=>date?date.replace(/^(\d{2})\/(\d{2})\/\d{2}(\d{2})$/,'$1.$2.$3'):'';
-const mid=(rec)=>rec.range?(rec.range[0]+rec.range[1])/2:null;
+const mid=(rec)=>Number.isFinite(rec.estimate)?rec.estimate:rec.range?(rec.range[0]+rec.range[1])/2:null;
+const valued=rec=>Number.isFinite(mid(rec));
 const normalized=(s)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
 const el=(tag,cls='',txt='')=>{const node=document.createElement(tag);if(cls)node.className=cls;node.textContent=txt;return node;};
+const dims=[
+ {key:'movementType',name:'Movimento',source:'pedido-movimento'},
+ {key:'watchKind',name:'Tipo',source:'pedido-tipo'},
+ {key:'caseShape',name:'Formato',source:'pedido-formato'},
+ {key:'caseMm',name:'Caixa',bounds:[36,40,44]},
+ {key:'lugToLugMm',name:'Lug-to-lug',bounds:[42,46,50]},
+];
+const filters=new Map();
+const opt=(label,value)=>{const node=el('option','',label);node.value=value;return node;};
+function facetValues(dim){
+ if(dim.bounds){const [a,b,c]=dim.bounds;return [['0',`Menos de ${a} mm`],['1',`${a} a menos de ${b} mm`],['2',`${b} a menos de ${c} mm`],['3',`${c} mm ou mais`]];}
+ return [...document.querySelectorAll('#'+dim.source+' option')].filter(o=>o.value).map(o=>[o.value,o.textContent]);
+}
+const facetLabel=(dim,value)=>facetValues(dim).find(x=>x[0]===value)?.[1]??null;
+function facetKey(dim,p){
+ const value=p[dim.key];
+ if(dim.bounds)return Number.isFinite(value)&&value>0?String(dim.bounds.filter(b=>value>=b).length):'unset';
+ return typeof value==='string'&&facetLabel(dim,value)?value:'unset';
+}
+function mountFacets(){
+ const css=$('#facet-filter'),chart=$('#facet-chart'),group=$('#facet-group');css.hidden=false;chart.hidden=false;
+ for(const dim of dims){
+  const label=el('label','facet-select'),select=el('select');select.setAttribute('aria-label',`Filtrar por ${dim.name}`);
+  select.append(opt(dim.name,''),...facetValues(dim).map(([v,label])=>opt(label,v)),opt('Não informado','unset'));
+  select.addEventListener('change',()=>{filters.set(dim.key,select.value);select.dataset.active=select.value?'true':'false';render();});
+  select.dataset.facet=dim.key;label.append(select);css.append(label);group.append(opt(dim.name,dim.key));
+ }
+ const clear=el('button','facet-clear','Limpar');clear.type='button';clear.id='facet-clear';clear.hidden=true;clear.addEventListener('click',()=>{filters.clear();for(const s of css.querySelectorAll('select')){s.value='';s.dataset.active='false';}render();$('#search').focus();});css.append(clear);
+ group.addEventListener('change',render);
+}
+function renderFacets(items){
+ if(!live)return;
+ $('#facet-clear').hidden=![...filters.values()].some(Boolean);
+ const dim=dims.find(item=>item.key===$('#facet-group').value)??dims[0];
+ const list=$('#facet-bars'), counts=new Map();for(const p of items){const key=facetKey(dim,p);counts.set(key,(counts.get(key)??0)+1);}
+ $('#facet-summary').textContent=`${items.length} ${items.length===1?'relógio':'relógios'} neste recorte`;
+ list.replaceChildren();
+ if(!items.length){list.append(el('li','facet-empty','Nenhum relógio com esses filtros.'));return;}
+ for(const [key,label] of [...facetValues(dim),['unset','Não informado']]){
+  const count=counts.get(key)??0;if(!count)continue;
+  const row=el('li','facet-bar'),labelNode=el('span','facet-label',label),n=el('strong','',String(count));
+  const rail=el('span','facet-rail'),bar=el('span','facet-fill');bar.style.inlineSize=`${100*count/items.length}%`;rail.setAttribute('aria-hidden','true');rail.append(bar);
+  row.append(labelNode,n,rail);list.append(row);
+ }
+}
 let artId=0;
 function art(tone){
+ tone=Number.isInteger(tone)&&presets[tone]?tone:0;
  const [back,dial,accent]=presets[tone], id=`portrait${++artId}`, square=tone===1, strap=tone===2;
  const shape=(n,attrs)=>square?`<rect x="${65-n}" y="${91-n}" width="${n*2}" height="${n*2}" rx="${n*.32}" ${attrs}/>`:`<circle cx="65" cy="91" r="${n}" ${attrs}/>`;
  const marks=Array.from({length:60},(_,i)=>`<line x1="65" y1="54" x2="65" y2="${i%5===0?60:56}" stroke-width="${i%5===0?2.1:.65}" opacity="${i%5===0?'.97':'.67'}" transform="rotate(${i*6} 65 91)"/>`).join('');
@@ -19,34 +67,66 @@ function art(tone){
  return pic;
 }
 function render(){
- const sum=pieces.filter(p=>p.range), basis=sum.filter(p=>p.paid!==null);
+ const sum=pieces.filter(valued), basis=sum.filter(p=>Number.isFinite(p.paid) && p.paid>0);
  const ranged=sum.reduce((a,p)=>a+mid(p),0), matchedCost=basis.reduce((a,p)=>a+p.paid,0), matchedValue=basis.reduce((a,p)=>a+mid(p),0);
  const change=matchedCost>0?(matchedValue-matchedCost)/matchedCost:null;
- $('#estimated').textContent=money(sum.length?ranged:null);$('#gain').textContent=change===null?'Variação sem base':`${pct.format(change)} sobre o valor pago`;$('#gain').className=change===null?'':change<0?'negative':'positive';
+ $('#estimated').textContent=sum.length?money(ranged):'Sem estimativa';$('#gain').textContent=change===null?'Variação sem base':`${pct.format(change)} sobre o valor pago`;$('#gain').className=change===null?'':change<0?'negative':'positive';
  $('#basis').textContent=`${sum.length} de ${pieces.length} com estimativa`;
- const query=normalized($('#search').value.trim());const visible=pieces.filter(p=>normalized(`${p.brand} ${p.name} ${p.ref}`).includes(query)); const cont=$('#pieces');cont.replaceChildren();
+ const query=normalized($('#search').value.trim());const visible=pieces.filter(p=>normalized(`${p.brand} ${p.name} ${p.ref}`).includes(query)&&(!live||dims.every(d=>!filters.get(d.key)||filters.get(d.key)===facetKey(d,p)))); const cont=$('#pieces');cont.replaceChildren();
  for(const p of visible){
-  const li=el('li'),button=el('button','piece');button.type='button';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-label',`Abrir ficha de ${p.brand} ${p.name}, ${p.ref}. ${p.range?`${money(mid(p))}, estimativa de ${p.updated}${p.paid>0?`, variação de ${pct.format((mid(p)-p.paid)/p.paid)} sobre o valor pago`:''}`:'Sem estimativa'}.`);
+  const li=el('li'),button=el('button','piece');button.type='button';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-label',`Abrir ficha de ${p.brand} ${p.name}, ${p.ref}. ${valued(p)?`${money(mid(p))}, estimativa de ${p.updated}${p.paid>0?`, variação de ${pct.format((mid(p)-p.paid)/p.paid)} sobre o valor pago`:''}`:'Sem estimativa'}.`);
   const txt=el('span','piece-text'), value=el('span','piece-line'), price=el('span','piece-quote');
-  price.append(el('strong','piece-val',p.range?exactMoney.format(mid(p)):'Sem estimativa'));
-  if(p.range&&p.updated){const bullet=el('span','price-bullet','•');bullet.setAttribute('aria-hidden','true');const time=el('time','piece-date',compactDate(p.updated));time.dateTime=p.updated.split('/').reverse().join('-');price.append(bullet,time);}
+  price.append(el('strong','piece-val',valued(p)?exactMoney.format(mid(p)):'Sem estimativa'));
+  if(valued(p)&&p.updated){const bullet=el('span','price-bullet','•');bullet.setAttribute('aria-hidden','true');const time=el('time','piece-date',compactDate(p.updated));time.dateTime=p.updated.split('/').reverse().join('-');price.append(bullet,time);}
   value.append(price);
-  if(p.range&&p.paid>0){const delta=(mid(p)-p.paid)/p.paid;value.append(el('span',`piece-delta ${delta<0?'negative':'positive'}`,pct.format(delta)));}
+  if(valued(p)&&p.paid>0){const delta=(mid(p)-p.paid)/p.paid;value.append(el('span',`piece-delta ${delta<0?'negative':'positive'}`,pct.format(delta)));}
   txt.append(el('strong','piece-name',`${p.brand} ${p.name}`),el('span','piece-ref',p.ref),value);
-  if(p.image){const photo=el('span','piece-cover');const img=el('img');img.src=p.image;img.alt='';img.decoding='async';photo.append(img);button.classList.add('piece-photo');if(p.front)button.classList.add('piece-square');button.append(photo,txt);}else{button.append(art(p.tone),txt);}li.append(button);cont.append(li);button.addEventListener('click',()=>showDetail(p));
+  if(p.image){const photo=el('span','piece-cover');const img=el('img');img.src=p.image;img.alt='';img.decoding='async';photo.append(img);button.classList.add('piece-photo');button.classList.add('piece-square');button.append(photo,txt);}else{button.classList.add('square-unavailable');if(live){const emptyPic=el('div','piece-art');emptyPic.append(el('span','fine-print','Foto ainda não aprovada'));button.append(emptyPic,txt);}else button.append(art(p.tone),txt);}li.append(button);cont.append(li);button.addEventListener('click',()=>showDetail(p));
  }
- $('#empty').hidden=!!visible.length;$('#total').textContent=`${visible.length} ${visible.length===1?'peça':'peças'}${query?' na busca':''}`;
+ renderFacets(visible);$('#empty').hidden=!!visible.length;$('#total').textContent=`${visible.length} ${visible.length===1?'peça':'peças'}${query||[...filters.values()].some(Boolean)?' no recorte':''}`;
 }
 function row(label,value){const e=el('div');e.append(el('dt','',label),el('dd','',value));return e;}
 function showDetail(p){
  $('#detail-title').textContent=`${p.brand} ${p.name}`;
  $('#piece-reference').textContent=p.ref;
  const pic=$('#detail-art');pic.classList.toggle('floating-front',!!p.front);
- if(p.front||p.image){const img=el('img');img.src=p.front||p.image;img.alt=p.front?`${p.brand} ${p.name} de frente. Foto ilustrativa.`:`Imagem ilustrativa para ${p.name}`;pic.replaceChildren(img);}else{const demo=art(p.tone);pic.style.setProperty('--portrait',presets[p.tone][0]);pic.replaceChildren(demo.firstElementChild);}
- $('#detail-values').textContent=p.range?money(mid(p)):'Sem estimativa';
- $('#valuation-note').textContent=p.range?`${p.updated} · Demonstração`:'Nenhuma avaliação cadastrada.';
- $('#specs').replaceChildren(row('Referência',p.ref),row('Diâmetro',p.size||'Não informado'),row('Movimento',p.movement||'Não informado'));
- $('#pricing').textContent='Área para exemplos de avaliação e histórico.';
+ pic.hidden=false;
+ if(p.front||(!live&&p.image)){const img=el('img');img.src=p.front||p.image;img.alt=p.front?`${p.brand} ${p.name} de frente. Foto de referência.`:`Imagem ilustrativa para ${p.name}`;pic.replaceChildren(img);}
+ else if(live){pic.replaceChildren();pic.hidden=true;}
+ else {const demo=art(p.tone);pic.style.setProperty('--portrait',presets[p.tone||0]?.[0]||presets[0][0]);pic.replaceChildren(demo.firstElementChild);}
+ $('#detail-values').textContent=valued(p)?money(mid(p)):'Sem estimativa';
+ const rangeNote=p.range&&p.updated?`${p.updated} · Faixa de ${money(p.range[0])} a ${money(p.range[1])}`:'';
+ $('#valuation-note').textContent=valued(p)?(live?([p.updated,p.estimateSource,p.range?rangeNote:null].filter(Boolean).join(' · ')||'Estimativa sem data informada'):`${p.updated} · Demonstração`):'Nenhuma avaliação cadastrada.';
+ const facet=(field,value)=>value?document.querySelector(`#${field} option[value="${CSS.escape(String(value))}"]`)?.textContent:null;
+ const mm=x=>Number.isFinite(x)&&x>0?`${x.toLocaleString('pt-BR')} mm`:null;
+ const facts=[['Referência',p.ref],['Tamanho da caixa',mm(p.caseMm)],['Lug-to-lug (ponta a ponta)',mm(p.lugToLugMm)],['Largura entre asas',mm(p.lugWidthMm)],['Tipo de movimento',facet('pedido-movimento',p.movementType)],['Tipo de relógio',facet('pedido-tipo',p.watchKind)],['Formato',facet('pedido-formato',p.caseShape)],['Ano',p.year],['Valor pago',Number.isFinite(p.paid)?exactMoney.format(p.paid):null],['Diâmetro',p.size],['Movimento',p.movement],...(Array.isArray(p.specs)?p.specs.filter(pair=>Array.isArray(pair)&&pair.length===2):[])];
+ $('#specs').replaceChildren(...facts.filter(([,v])=>v!==null&&v!==undefined&&v!=='').map(([k,v])=>row(k,String(v))));
+ const links=$('#pricing-sources');links.replaceChildren();
+ for (const item of Array.isArray(p.comparables)?p.comparables:[]) {
+  if(!item||typeof item.label!=='string')continue;
+  const li=el('li'),name=el('span','',item.label),amount=el('span','',item.displayPrice||'');
+  try {const u=new URL(item.url);if(u.protocol==='https:'&&!u.username&&!u.password){const anchor=el('a','',item.label);anchor.href=u.href;anchor.target='_blank';anchor.rel='noopener noreferrer';name.replaceChildren(anchor);}} catch {}
+  li.append(name,amount);links.append(li);
+ }
+ links.hidden=links.childElementCount===0;
+ $('#pricing').textContent=links.hidden?(live?'Sem comparáveis registrados.':'Área para exemplos de avaliação e histórico.'):(p.marketNote||'Preços anunciados não equivalem a vendas concluídas.');
+ const removal=$('#remover-peca'), confirm=$('#confirmar-remocao'), message=$('#aviso-remocao');
+ removal.hidden=!(live&&requestApi?.remove&&typeof p.id==='string'&&Number.isInteger(p.version));
+ confirm.hidden=true;message.textContent='';
+ removal.onclick=()=>{confirm.hidden=false;confirm.querySelector('button').focus();};
+ $('#cancelar-remocao').onclick=()=>{confirm.hidden=true;removal.focus();};
+ $('#efetivar-remocao').onclick=async()=>{
+  if(confirm.hidden || $('#efetivar-remocao').disabled)return;
+  $('#efetivar-remocao').disabled=true;$('#cancelar-remocao').disabled=true;message.textContent='Removendo da coleção…';
+  try {
+   await requestApi.remove({id:p.id,version:p.version,confirmRemoval:true});
+   pieces=pieces.filter(item=>item.id!==p.id);render();$('#detail').close();$('#collection-status').textContent='Relógio removido da coleção.';$('#search').focus();
+  } catch {
+   try{pieces=await requestApi.reload();render();if(!pieces.some(item=>item.id===p.id)){$('#detail').close();$('#collection-status').textContent='A peça não está mais na coleção.';$('#search').focus();}}
+   catch{/* Keep current display if no confirmed response. */}
+   message.textContent='Não confirmei a remoção. Volte à coleção e tente de novo.';
+  } finally {$('#efetivar-remocao').disabled=false;$('#cancelar-remocao').disabled=false;}
+ };
  $('#detail').showModal();$('#detail').scrollTop=0;
 }
 $('#search').addEventListener('input',render);
@@ -112,9 +192,75 @@ for(const evt of ['pointerup','pointercancel','lostpointercapture'])figure.addEv
 $('#prev-month').addEventListener('click',()=>selectMonth(selected-1));$('#next-month').addEventListener('click',()=>selectMonth(selected+1));
 for(const b of document.querySelectorAll('[data-mode]'))b.addEventListener('click',()=>{mode=b.dataset.mode;drawTrend();});
 for(const b of document.querySelectorAll('[data-period]'))b.addEventListener('click',()=>{period=Number(b.dataset.period);selected=11;drawTrend();});
-$('#open-trend').addEventListener('click',()=>{drawTrend();trend.showModal();});
-let allMonths=sampleSeries.slice(-6), minSpark=Math.min(...allMonths), maxSpark=Math.max(...allMonths), sparkPoints=allMonths.map((v,i)=>`${3+i*114/(allMonths.length-1)},${39-(v-minSpark)/(maxSpark-minSpark)*34}`).join(' ');
-$('.spark polyline').setAttribute('points',sparkPoints);
+$('#open-trend').disabled=!hasHistory;
+$('#open-trend').querySelector('.overview-caption svg').style.display=hasHistory?'':'none';
+$('#collection-spark').toggleAttribute('hidden',!hasHistory);
+if(hasHistory){
+ $('#open-trend').addEventListener('click',()=>{drawTrend();trend.showModal();});
+ const allMonths=sampleSeries.slice(-6), minSpark=Math.min(...allMonths), maxSpark=Math.max(...allMonths), sparkPoints=allMonths.map((v,i)=>`${3+i*114/(allMonths.length-1)},${39-(v-minSpark)/(maxSpark-minSpark||1)*34}`).join(' ');
+ $('.spark polyline').setAttribute('points',sparkPoints);
+}
+$('#detail-demo').hidden=live;
+if(live)$('#collection-disclosure').textContent='Estimativas de mercado, não ofertas de compra. As fotos são de referência.';
+if(requestApi)mountRequests(requestApi);
+if(live)mountFacets();
 render();
 
+function mountRequests(api){
+ const form=$('#novo-pedido'), modal=$('#pedidos'), list=$('#pedido-lista'), announcement=$('#pedidos-aviso'), open=$('#abrir-pedidos');
+ const statusText={RECEBIDO:'Pedido recebido',AGUARDA_CONFIRMACAO:'Confira a referência',REVISAO:'Em revisão',APROVADO:'Referência confirmada',PUBLICADO:'Adicionado à coleção'};
+ const submit=form.querySelector('button[type=submit]');
+ let draftStamp=null, active=false, model=[];
+ function busy(flag){active=flag;submit.disabled=flag;for(const button of list.querySelectorAll('button'))button.disabled=flag||button.dataset.preview!=='ready';}
+ function draw(){
+  list.replaceChildren();
+  if(!model.length){list.append(el('li','','Nenhum pedido por aqui.'));return;}
+  for(const item of model){
+   const card=el('li'), line=[item.brand,item.reference].filter(Boolean).join(' · ');
+   card.append(el('strong','',line),el('p','',statusText[item.status]||'Em análise'));
+   if(item.status==='AGUARDA_CONFIRMACAO'&&item.preview?.startsWith('blob:')&&typeof item.reviewVersion==='string'){
+    const image=el('img');image.src=item.preview;image.alt=item.candidate?`Foto de referência: ${item.candidate}`:'Foto de referência do modelo';card.append(image);
+    if(item.candidate)card.append(el('p','',item.candidate));
+    const controls=el('div','pedido-acoes');
+    image.addEventListener('load',()=>{for(const button of controls.children){button.dataset.preview='ready';button.disabled=active;}},{once:true});
+    image.addEventListener('error',()=>{if(image.isConnected)announcement.textContent='A foto de referência não abriu. Volte aos pedidos para tentar novamente.';},{once:true});
+    for(const [choice,label,cls] of [[true,'Sim, é esse','button-primary'],[false,'Não é esse','secondary']]){
+     const button=el('button',cls,label);button.type='button';button.disabled=true;controls.append(button);
+     button.addEventListener('click',async()=>{
+      if(active)return;busy(true);announcement.textContent='Salvando sua resposta…';
+      try {await api.decide({id:item.id,reviewVersion:item.reviewVersion,approved:choice});model=await api.list();draw();announcement.textContent=choice?'Referência confirmada. As imagens finais serão preparadas agora.':'Marcado para rever a referência.';}
+      catch{announcement.textContent='Não deu para confirmar o resultado. Abra a lista de pedidos de novo para conferir.';}
+      finally{busy(false);}
+     });
+    }
+    card.append(controls);
+   }else if(item.status==='AGUARDA_CONFIRMACAO'){card.append(el('p','','Foto temporariamente indisponível. Abra os pedidos de novo para tentar.'));}
+   list.append(card);
+  }
+ }
+ open.hidden=false;
+ open.addEventListener('click',async()=>{
+  if(active)return;modal.showModal();list.replaceChildren();busy(true);announcement.textContent='Buscando seus pedidos…';
+  try{model=await api.list();draw();announcement.textContent='';}
+  catch{announcement.textContent='Não deu para consultar seus pedidos agora.';}
+  finally{busy(false);}
+ });
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();if(active)return;
+  const reference=$('#pedido-ref').value.trim(), brand=$('#pedido-marca').value.trim();
+  const dims=n=>Number.isFinite(n.valueAsNumber)?n.valueAsNumber:null;
+  const extra={caseMm:dims($('#pedido-caixa')),lugToLugMm:dims($('#pedido-lug')),movementType:$('#pedido-movimento').value||null,watchKind:$('#pedido-tipo').value||null,caseShape:$('#pedido-formato').value||null};
+  const values=JSON.stringify([reference,brand,extra]);
+  if(reference.length<2||reference.length>64||brand.length>48){announcement.textContent='Confira a referência e a marca.';return;}
+  if(!draftStamp||draftStamp.values!==values)draftStamp={values,id:crypto.randomUUID()};
+  busy(true);announcement.textContent='Enviando o pedido…';
+  try {
+   await api.create({idempotencyKey:draftStamp.id,reference,brand:brand||null,...extra});
+   draftStamp=null;form.reset();announcement.textContent='Pedido recebido. Volte aqui para confirmar a foto de referência.';
+   try{model=await api.list();draw();}catch{/* Receipt is already confirmed. */}
+  }
+  catch{announcement.textContent='Não confirmei o recebimento. Tente de novo com a mesma referência.';}
+  finally{busy(false);}
+ });
+}
 }
