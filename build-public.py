@@ -63,6 +63,16 @@ for name in auth_shell_files:
  file=auth_shell/name
  if not file.is_file() or file.is_symlink():raise ValueError(f'Unverified public auth shell file: {name}')
  shutil.copyfile(file,out/'privado'/name)
+# Temporary same-origin QA shell; auth and real data are still served only by Cognito and AppSync.
+qa_shell=src/'colecao-qa'
+if qa_shell.exists():
+ if not qa_shell.is_dir() or qa_shell.is_symlink():raise ValueError('Unverified QA shell directory')
+ if {f.name for f in qa_shell.iterdir()}!=set(auth_shell_files):raise ValueError('Unexpected QA shell file set')
+ (out/'colecao-qa').mkdir()
+ for name in auth_shell_files:
+  file=qa_shell/name
+  if not file.is_file() or file.is_symlink():raise ValueError(f'Unverified QA shell file: {name}')
+  shutil.copyfile(file,out/'colecao-qa'/name)
 head=worker[:old.start(1)]; tail=worker[old.end(1):]
 worker=head+'\n  '+',\n  '.join(repr('./'+n) for n in ['./']+sorted(assets) if n!='./') + ',\n  \'./\',\n'+tail
 worker, count = re.subn(r'(const cacheName = `\$\{prefix\}[^`]+)(`;)', lambda m: m[1]+'-'+today.isoformat()+m[2], worker, count=1)
