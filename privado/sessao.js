@@ -170,7 +170,7 @@ if (self === top) {
       timeout=setTimeout(()=>lock(),9*60*1000);
       const gql=query(token,signal);
       const payload={pieces:await records(gql),live:true,requestApi:watchApi(gql,signal)};
-      const [{montarPainel},{mostrarPainel}]=await Promise.all([import('./estrutura.js?v=colecao-lug-3'),import('./painel.js?v=colecao-lug-3')]);
+      const [{montarPainel},{mostrarPainel}]=await Promise.all([import('./estrutura.js?v=colecao-voltar-1'),import('./painel.js?v=colecao-lug-3')]);
       if(!signal.aborted && !document.hidden) {
         panel.replaceChildren(montarPainel());
         mostrarPainel(payload);
