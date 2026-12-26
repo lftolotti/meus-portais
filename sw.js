@@ -1,8 +1,17 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v30-home-espaco-secoes`;
+const cacheName = `${prefix}v31-relogios-26-dezembro`;
 const publicFiles = new Set([
+  './capa-ed26-knis-koku-seigaiha-37.webp',
+  './capa-ed26-nivada-super-antarctic-centenario-38.webp',
+  './capa-ed26-tag-formula1-ceramica-branca-37-2010.webp',
+  './capa-ed26-timex-electric-mickey-balanco.webp',
+  './foto-ed26-knis-koku-seigaiha-37.webp',
+  './foto-ed26-nivada-super-antarctic-centenario-38.webp',
+  './foto-ed26-tag-formula1-ceramica-branca-37-2010.webp',
+  './foto-ed26-timex-electric-mickey-balanco.webp',
+
   './home-relogios-coeso.webp',
   './home-colecao-coeso.webp',
   './home-saude-coeso.webp',
