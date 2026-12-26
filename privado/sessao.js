@@ -3,6 +3,24 @@ const graphql = 'https://ksdthxwuxjgl7lsbzdu3ryxemq.appsync-api.sa-east-1.amazon
 const client = '2735fn2mvdre3ktkefqn0omagg';
 const callback = new URL('./', location.href).href;
 const key = 'meus-portais:area-privada:oauth';
+const loginHintKey = 'meus-portais:area-privada:login-hint';
+const isEmail = value => typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value);
+function deviceLoginHint() {
+  try {
+    const value = localStorage.getItem(loginHintKey);
+    return isEmail(value) ? value : null;
+  } catch { return null; }
+}
+function rememberDeviceLogin(token) {
+  // Only called after the server accepts the token and the private screen opens.
+  // The claim is a display hint, never authority. Do not persist any token.
+  try {
+    const payload = token.split('.')[1];
+    const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+    const {username} = JSON.parse(new TextDecoder().decode(Uint8Array.from(json, c => c.charCodeAt(0))));
+    if (isEmail(username)) localStorage.setItem(loginHintKey, username);
+  } catch { /* A missing hint or unavailable storage never blocks sign-in. */ }
+}
 const $ = id => document.getElementById(id);
 const enter = $('entrar'), leave = $('sair'), status = $('mensagem'), shell = $('entrada'), panel = $('sessao');
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -29,11 +47,14 @@ function lock(message = 'Conteúdo com acesso restrito.') {
 }
 async function start() {
   enter.disabled = true;
+  status.textContent = 'Abrindo o acesso seguro…';
   const state = random(), verifier = random(), at = Date.now();
   sessionStorage.setItem(key, JSON.stringify({state, verifier, at}));
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
   const to = new URL('/oauth2/authorize', auth);
   const params = {client_id:client,redirect_uri:callback,response_type:'code',scope:'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login',acr_values:'urn:cognito:loa:3',max_age:'0'};
+  const hint = deviceLoginHint();
+  if (hint) params.login_hint = hint;
   to.search = new URLSearchParams(params);
   location.assign(to);
 }
@@ -104,6 +125,7 @@ if (self === top) {
         mostrarPainel(payload);
         shell.hidden=true; panel.hidden=false; leave.hidden=false;
         document.title='Coleção | Meus portais';
+        rememberDeviceLogin(token);
       } else if (!signal.aborted) lock();
     } catch(e) {
       if(!signal.aborted)lock(e.message==='denied'?'Este acesso não está liberado.':'Não consegui concluir o acesso. Tente de novo.');
