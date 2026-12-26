@@ -1,6 +1,7 @@
 const auth = 'https://colecao-5c532a0222.auth.sa-east-1.amazoncognito.com';
 const graphql = 'https://ksdthxwuxjgl7lsbzdu3ryxemq.appsync-api.sa-east-1.amazonaws.com/graphql';
 const client = '2735fn2mvdre3ktkefqn0omagg';
+const setupClient = '4i2ffopesp5ou2p46007gupjqp';
 const callback = new URL('./', location.href).href;
 const setupRequested = location.hash === '#configurar';
 const key = 'meus-portais:area-privada:oauth';
@@ -34,9 +35,9 @@ async function start(setup = false) {
   sessionStorage.setItem(key, JSON.stringify({state, verifier, at, setup}));
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
   const to = new URL('/oauth2/authorize', auth);
-  const params = {client_id:client,redirect_uri:callback,response_type:'code',scope:setup?'openid':'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login'};
-  // Registration uses only openid; the normal Collection gate keeps ACR3 and a platform passkey.
-  Object.assign(params,{acr_values:setup?'urn:cognito:loa:1':'urn:cognito:loa:3',max_age:'0'});
+  const params = {client_id:setup ? setupClient : client,redirect_uri:callback,response_type:'code',scope:setup?'openid':'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login'};
+  // The dedicated first-access client requests no catalog scopes or authentication level.
+  if (!setup) Object.assign(params,{acr_values:'urn:cognito:loa:3',max_age:'0'});
   to.search = new URLSearchParams(params);
   location.assign(to);
 }
@@ -44,7 +45,7 @@ async function exchange(code, state, signal) {
   const attempt = JSON.parse(sessionStorage.getItem(key) || 'null');
   sessionStorage.removeItem(key);
   if (!attempt || !state || state !== attempt.state || typeof attempt.at !== 'number' || Date.now() < attempt.at || Date.now()-attempt.at > 300000 || typeof attempt.verifier !== 'string') throw Error('state');
-  const r = await fetch(new URL('/oauth2/token',auth), {method:'POST', body:new URLSearchParams({grant_type:'authorization_code',client_id:client,redirect_uri:callback,code,code_verifier:attempt.verifier}), credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal});
+  const r = await fetch(new URL('/oauth2/token',auth), {method:'POST', body:new URLSearchParams({grant_type:'authorization_code',client_id:attempt.setup===true ? setupClient : client,redirect_uri:callback,code,code_verifier:attempt.verifier}), credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal});
   if(!r.ok) throw Error('exchange');
   const token = await r.json();
   if(token.token_type !== 'Bearer' || typeof token.access_token !== 'string') throw Error('exchange');
