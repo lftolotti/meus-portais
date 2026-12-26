@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v29-home-espaco-branco`;
+const cacheName = `${prefix}v30-home-espaco-secoes`;
 const publicFiles = new Set([
   './home-relogios-coeso.webp',
   './home-colecao-coeso.webp',
@@ -78,7 +78,7 @@ const publicFiles = new Set([
   './foto-retro-tag-f1-vintage-teste-vedacao.webp',
 ].map(path => new URL(path, scope).href));
 // Exact versioned stylesheet used by Home, also available offline.
-const homeStylesheet = new URL('./portais.css?v=home-espaco-branco', scope).href;
+const homeStylesheet = new URL('./portais.css?v=home-espaco-secoes', scope).href;
 publicFiles.add(homeStylesheet);
 const homeFresh = new Set([scope.href, new URL('./index.html', scope).href, homeStylesheet]);
 
