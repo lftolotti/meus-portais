@@ -1,9 +1,7 @@
 const auth = 'https://colecao-5c532a0222.auth.sa-east-1.amazoncognito.com';
 const graphql = 'https://ksdthxwuxjgl7lsbzdu3ryxemq.appsync-api.sa-east-1.amazonaws.com/graphql';
 const client = '2735fn2mvdre3ktkefqn0omagg';
-const setupClient = '4i2ffopesp5ou2p46007gupjqp';
 const callback = new URL('./', location.href).href;
-const setupRequested = location.hash === '#configurar';
 const key = 'meus-portais:area-privada:oauth';
 const $ = id => document.getElementById(id);
 const enter = $('entrar'), leave = $('sair'), status = $('mensagem'), shell = $('entrada'), panel = $('sessao');
@@ -29,15 +27,13 @@ function lock(message = 'Conteúdo com acesso restrito.') {
   enter.hidden = self !== top;
   enter.disabled = false;
 }
-async function start(setup = false) {
+async function start() {
   enter.disabled = true;
   const state = random(), verifier = random(), at = Date.now();
-  sessionStorage.setItem(key, JSON.stringify({state, verifier, at, setup}));
+  sessionStorage.setItem(key, JSON.stringify({state, verifier, at}));
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
   const to = new URL('/oauth2/authorize', auth);
-  const params = {client_id:setup ? setupClient : client,redirect_uri:callback,response_type:'code',scope:setup?'openid':'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login'};
-  // The dedicated first-access client requests no catalog scopes or authentication level.
-  if (!setup) Object.assign(params,{acr_values:'urn:cognito:loa:3',max_age:'0'});
+  const params = {client_id:client,redirect_uri:callback,response_type:'code',scope:'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login',acr_values:'urn:cognito:loa:3',max_age:'0'};
   to.search = new URLSearchParams(params);
   location.assign(to);
 }
@@ -45,11 +41,11 @@ async function exchange(code, state, signal) {
   const attempt = JSON.parse(sessionStorage.getItem(key) || 'null');
   sessionStorage.removeItem(key);
   if (!attempt || !state || state !== attempt.state || typeof attempt.at !== 'number' || Date.now() < attempt.at || Date.now()-attempt.at > 300000 || typeof attempt.verifier !== 'string') throw Error('state');
-  const r = await fetch(new URL('/oauth2/token',auth), {method:'POST', body:new URLSearchParams({grant_type:'authorization_code',client_id:attempt.setup===true ? setupClient : client,redirect_uri:callback,code,code_verifier:attempt.verifier}), credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal});
+  const r = await fetch(new URL('/oauth2/token',auth), {method:'POST', body:new URLSearchParams({grant_type:'authorization_code',client_id:client,redirect_uri:callback,code,code_verifier:attempt.verifier}), credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal});
   if(!r.ok) throw Error('exchange');
   const token = await r.json();
   if(token.token_type !== 'Bearer' || typeof token.access_token !== 'string') throw Error('exchange');
-  return {token:token.access_token, setup:attempt.setup===true};
+  return token.access_token;
 }
 function query(token, signal) { return async (document,variables={}) => {
   const r=await fetch(graphql,{method:'POST',headers:{Authorization:token,'Content-Type':'application/json'},body:JSON.stringify({query:document,variables}),credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal});
@@ -80,7 +76,7 @@ async function records(gql, signal){
   return {pieces,sampleSeries:payload.sampleSeries,seriesBasis:payload.seriesBasis};
 }
 if (self === top) {
-  enter.addEventListener('click',()=>start(setupRequested).catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.')));
+  enter.addEventListener('click',()=>start().catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.')));
   leave.addEventListener('click',()=>{
     lock();
     const to=new URL('/logout',auth);
@@ -98,12 +94,8 @@ if (self === top) {
     active=new AbortController(); const signal=active.signal;
     status.textContent='Conferindo o acesso…';
     try {
-      const {token, setup}=await exchange(args.get('code'),args.get('state'),signal);
-      if (setup && !signal.aborted) {
-        const to=new URL('/passkeys/add',auth);
-        to.search=new URLSearchParams({client_id:client,redirect_uri:callback});
-        location.replace(to);
-      } else if (!setup && !signal.aborted) {
+      const token=await exchange(args.get('code'),args.get('state'),signal);
+      if (signal.aborted) throw Error("aborted");
       timeout=setTimeout(()=>lock(),9*60*1000);
       const payload=await records(query(token,signal),signal);
       const [{montarPainel},{mostrarPainel}]=await Promise.all([import('./estrutura.js'),import('./painel.js')]);
@@ -113,12 +105,8 @@ if (self === top) {
         shell.hidden=true; panel.hidden=false; leave.hidden=false;
         document.title='Coleção | Meus portais';
       } else if (!signal.aborted) lock();
-      }
     } catch(e) {
       if(!signal.aborted)lock(e.message==='denied'?'Este acesso não está liberado.':'Não consegui concluir o acesso. Tente de novo.');
     }
-  } else if (setupRequested) {
-    lock('Use o seu primeiro acesso do e-mail para configurar a chave de acesso neste iPhone.');
-    enter.textContent='Configurar chave de acesso';
   } else lock();
 }
