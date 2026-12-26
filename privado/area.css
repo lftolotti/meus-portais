@@ -46,3 +46,18 @@ dialog{padding:0;border:0;border-radius:27px;width:min(calc(100% - 24px),490px);
 
 [hidden]{display:none!important}.login-area{padding-block:38px}.login-area h1{font-size:32px;line-height:1.13;letter-spacing:-.03em}.login-area p{margin:9px 0 16px;color:var(--muted);line-height:1.45}.login-area .button-primary,.appbar-inner #sair{width:max-content}.appbar-inner #sair{font-size:13px;min-height:34px;padding:6px 12px}
 .login-area button.button-primary,.appbar-inner #sair{border:0;align-self:center}.appbar-inner #sair{min-height:44px}
+
+/* A single local sign-in preference, with the portal's light surfaces. */
+.email-do-aparelho{display:grid;max-width:460px;gap:8px;background:#fff;border-radius:24px;padding:20px;margin-top:18px}
+.email-do-aparelho label{font-weight:670;font-size:15px}
+.email-do-aparelho input{width:100%;min-height:48px;font:inherit;font-size:17px;line-height:1.25;padding:9px 12px;border:1px solid #d2d5e1;border-radius:12px;background:#f8f8fc;color:var(--ink)}
+.login-area .email-do-aparelho p{margin:2px 0 6px;font-size:14px;line-height:1.45}
+.login-area .email-do-aparelho button{min-height:44px}
+
+.appbar-inner .fechar-colecao{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;background:transparent;color:#454957;border:0;border-radius:50%}
+.fechar-colecao svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;pointer-events:none}
+.fechar-colecao:active{background:#e5e7ee}
+@media(display-mode:standalone){
+  .appbar{padding-top:env(safe-area-inset-top,0px)}
+  .appbar-inner{min-height:56px;padding-block:4px}
+}

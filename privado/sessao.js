@@ -3,7 +3,6 @@ const graphql = 'https://ksdthxwuxjgl7lsbzdu3ryxemq.appsync-api.sa-east-1.amazon
 const client = '2735fn2mvdre3ktkefqn0omagg';
 const callback = new URL('./', location.href).href;
 const key = 'meus-portais:area-privada:oauth';
-const logoutKey = 'meus-portais:area-privada:logout';
 const home = new URL('../', callback).href;
 const loginHintKey = 'meus-portais:area-privada:login-hint';
 const isEmail = value => typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value);
@@ -24,7 +23,8 @@ function rememberDeviceLogin(token) {
   } catch { /* A missing hint or unavailable storage never blocks sign-in. */ }
 }
 const $ = id => document.getElementById(id);
-const enter = $('entrar'), leave = $('sair'), status = $('mensagem'), shell = $('entrada'), panel = $('sessao');
+const prefs = $('lembrar-email'), email = $('email-do-aparelho'), confirmEmail = $('confirmar-email');
+const enter = $('entrar'), leave = $('fechar-colecao'), status = $('mensagem'), shell = $('entrada'), panel = $('sessao');
 const b64url = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const random = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
 // IDs refer only to mock records in the dedicated pilot, never to actual inventory.
@@ -44,19 +44,31 @@ function lock(message = 'Conteúdo com acesso restrito.') {
   leave.hidden = true;
   shell.hidden = false;
   status.textContent = message;
+  prefs.hidden = true;
   enter.hidden = self !== top;
   enter.disabled = false;
 }
-async function start() {
+function begin() {
+  const hint = deviceLoginHint();
+  if (hint) {
+    start(hint).catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.'));
+    return;
+  }
+  status.textContent = 'Informe seu e-mail uma vez para continuar.';
+  enter.hidden = true;
+  prefs.hidden = false;
+  confirmEmail.disabled = false;
+}
+async function start(hint) {
   enter.disabled = true;
   status.textContent = 'Abrindo o acesso seguro…';
+  prefs.hidden = true;
   const state = random(), verifier = random(), at = Date.now();
   sessionStorage.setItem(key, JSON.stringify({state, verifier, at}));
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
   const to = new URL('/oauth2/authorize', auth);
   const params = {client_id:client,redirect_uri:callback,response_type:'code',scope:'openid collection/read',state,code_challenge:b64url(digest),code_challenge_method:'S256',prompt:'login',acr_values:'urn:cognito:loa:3',max_age:'0'};
-  const hint = deviceLoginHint();
-  if (hint) params.login_hint = hint;
+  if (isEmail(hint)) params.login_hint = hint;
   to.search = new URLSearchParams(params);
   location.replace(to);
 }
@@ -99,17 +111,26 @@ async function records(gql, signal){
   return {pieces,sampleSeries:payload.sampleSeries,seriesBasis:payload.seriesBasis};
 }
 if (self === top) {
-  enter.addEventListener('click',()=>start().catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.')));
+  enter.addEventListener('click',begin);
+  email.addEventListener('input',()=>email.setCustomValidity(''));
+  prefs.addEventListener('submit',event=>{
+    event.preventDefault();
+    const hint = email.value.trim();
+    if (!isEmail(hint)) {
+      email.setCustomValidity('Digite o e-mail completo.');
+      email.reportValidity();
+      return;
+    }
+    confirmEmail.disabled = true;
+    try { localStorage.setItem(loginHintKey,hint); } catch { /* Prefill still works once. */ }
+    email.value = '';
+    start(hint).catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.'));
+  });
   leave.addEventListener('click',()=>{
-    lock('Saindo…');
+    lock();
+    leave.hidden = true;
     enter.hidden = true;
-    try {
-      sessionStorage.removeItem(key);
-      sessionStorage.setItem(logoutKey, String(Date.now()));
-    } catch { /* The local session is still destroyed. */ }
-    const to=new URL('/logout',auth);
-    to.search=new URLSearchParams({client_id:client,logout_uri:callback});
-    location.replace(to);
+    location.replace(home);
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden && active)lock();});
   addEventListener('pagehide',()=>{if(active)lock();});
@@ -140,15 +161,11 @@ if (self === top) {
     }
   } else {
     try {
-      const loggedOutAt = Number(sessionStorage.getItem(logoutKey));
-      sessionStorage.removeItem(logoutKey);
-      if (loggedOutAt > 0 && Date.now() - loggedOutAt < 120000) {
-        location.replace(home);
-      } else if (sessionStorage.getItem(key) || history.state?.privateReturn) {
+      if (sessionStorage.getItem(key) || history.state?.privateReturn) {
         sessionStorage.removeItem(key);
         lock('Acesso não concluído. Você pode tentar de novo.');
       } else {
-        start().catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.'));
+        begin();
       }
     } catch { lock('Não consegui iniciar o acesso. Tente de novo.'); }
   }
