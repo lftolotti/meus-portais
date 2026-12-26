@@ -54,6 +54,15 @@ out.mkdir(parents=True); (out/'.nojekyll').touch()
 for n in sorted(assets):
  if n in html:(out/n).write_text(html[n])
  else:shutil.copyfile(src/n,out/n)
+# Publish only the public authentication shell; keep its route and assets out of the service worker.
+auth_shell_files=('index.html','base.css','area.css','sessao.js','estrutura.js','painel.js')
+auth_shell=src/'privado'
+if auth_shell.is_symlink():raise ValueError('Unverified public auth shell directory')
+(out/'privado').mkdir()
+for name in auth_shell_files:
+ file=auth_shell/name
+ if not file.is_file() or file.is_symlink():raise ValueError(f'Unverified public auth shell file: {name}')
+ shutil.copyfile(file,out/'privado'/name)
 head=worker[:old.start(1)]; tail=worker[old.end(1):]
 worker=head+'\n  '+',\n  '.join(repr('./'+n) for n in ['./']+sorted(assets) if n!='./') + ',\n  \'./\',\n'+tail
 worker, count = re.subn(r'(const cacheName = `\$\{prefix\}[^`]+)(`;)', lambda m: m[1]+'-'+today.isoformat()+m[2], worker, count=1)
