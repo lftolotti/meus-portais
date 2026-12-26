@@ -3,6 +3,8 @@ const graphql = 'https://ksdthxwuxjgl7lsbzdu3ryxemq.appsync-api.sa-east-1.amazon
 const client = '2735fn2mvdre3ktkefqn0omagg';
 const callback = new URL('./', location.href).href;
 const key = 'meus-portais:area-privada:oauth';
+const logoutKey = 'meus-portais:area-privada:logout';
+const home = new URL('../', callback).href;
 const loginHintKey = 'meus-portais:area-privada:login-hint';
 const isEmail = value => typeof value === 'string' && value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value);
 function deviceLoginHint() {
@@ -56,7 +58,7 @@ async function start() {
   const hint = deviceLoginHint();
   if (hint) params.login_hint = hint;
   to.search = new URLSearchParams(params);
-  location.assign(to);
+  location.replace(to);
 }
 async function exchange(code, state, signal) {
   const attempt = JSON.parse(sessionStorage.getItem(key) || 'null');
@@ -99,7 +101,12 @@ async function records(gql, signal){
 if (self === top) {
   enter.addEventListener('click',()=>start().catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.')));
   leave.addEventListener('click',()=>{
-    lock();
+    lock('Saindo…');
+    enter.hidden = true;
+    try {
+      sessionStorage.removeItem(key);
+      sessionStorage.setItem(logoutKey, String(Date.now()));
+    } catch { /* The local session is still destroyed. */ }
     const to=new URL('/logout',auth);
     to.search=new URLSearchParams({client_id:client,logout_uri:callback});
     location.replace(to);
@@ -108,8 +115,9 @@ if (self === top) {
   addEventListener('pagehide',()=>{if(active)lock();});
   addEventListener('pageshow',e=>{if(e.persisted)lock();});
   const args=new URL(location.href).searchParams;
-  if(args.has('code') || args.has('error') || args.has('state'))history.replaceState(null,'',callback);
-  if(args.has('error')) {
+  const hadCallback = ['code','error','state','result'].some(x=>args.has(x));
+  if(hadCallback)history.replaceState({privateReturn:true},'',callback);
+  if(args.has('error') || args.has('result') || (args.has('state') && !args.has('code'))) {
     sessionStorage.removeItem(key); lock('Acesso não concluído. Você pode tentar de novo.');
   } else if(args.has('code')) {
     active=new AbortController(); const signal=active.signal;
@@ -130,5 +138,18 @@ if (self === top) {
     } catch(e) {
       if(!signal.aborted)lock(e.message==='denied'?'Este acesso não está liberado.':'Não consegui concluir o acesso. Tente de novo.');
     }
-  } else lock();
+  } else {
+    try {
+      const loggedOutAt = Number(sessionStorage.getItem(logoutKey));
+      sessionStorage.removeItem(logoutKey);
+      if (loggedOutAt > 0 && Date.now() - loggedOutAt < 120000) {
+        location.replace(home);
+      } else if (sessionStorage.getItem(key) || history.state?.privateReturn) {
+        sessionStorage.removeItem(key);
+        lock('Acesso não concluído. Você pode tentar de novo.');
+      } else {
+        start().catch(()=>lock('Não consegui iniciar o acesso. Tente de novo.'));
+      }
+    } catch { lock('Não consegui iniciar o acesso. Tente de novo.'); }
+  }
 }
