@@ -58,6 +58,6 @@ dialog{padding:0;border:0;border-radius:27px;width:min(calc(100% - 24px),490px);
 .fechar-colecao svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;pointer-events:none}
 .fechar-colecao:active{background:#e5e7ee}
 @media(display-mode:standalone){
-  .appbar{padding-top:env(safe-area-inset-top,0px)}
+  .appbar{padding-top:calc(env(safe-area-inset-top,0px) + 18px);background:var(--detail-surface)}
   .appbar-inner{min-height:56px;padding-block:4px}
 }
