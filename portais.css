@@ -379,3 +379,13 @@ a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness
 .portal-home .home-coesa .home-collection-single .private-editorial{aspect-ratio:1.62;padding:18px 16px 13px}
 .portal-home .home-coesa .home-collection-single .private-editorial img{object-position:center 52%}
 @media(min-width:740px){.portal-home .home-coesa .home-collection-single .private-editorial{aspect-ratio:2.8;padding:24px 20px 18px}}
+
+.col-main{width:min(100% - 32px,880px);margin:0 auto 64px}.col-head{text-align:center;padding:36px 0 24px}.col-head h1{font-size:clamp(32px,7vw,52px);line-height:1.05;letter-spacing:-.045em;margin:0 0 8px}.col-head p{color:#6e6e73;margin:0}
+.col-piece{background:#f5f5f7;border-radius:28px;overflow:hidden;margin:0 0 24px}.col-photo{display:block;aspect-ratio:1;background:#f4f4f7}.col-photo img{display:block;width:100%;height:100%;object-fit:cover}.col-missing{display:grid;place-items:center;color:#6e6e73;background:#e9e9ed}
+.col-body{padding:24px 22px 28px}.col-body h2{font-size:30px;letter-spacing:-.035em;line-height:1.08;margin:2px 0 4px}.col-body h3{font-size:18px;margin:26px 0 8px}.col-ref,.col-note{color:#6e6e73;font-size:13px;margin:0}
+.col-estimate{display:grid;gap:4px;margin-top:20px;padding:16px;border-radius:16px;background:#fff}.col-estimate span{font-size:13px;color:#6e6e73}.col-estimate strong{font-size:30px;letter-spacing:-.03em}.col-estimate small{color:#6e6e73}
+.col-pending strong{font-size:20px;letter-spacing:-.02em;color:#6e6e73}
+.col-comps{list-style:none;padding:0;margin:0 0 8px}.col-comps li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid #d8d8dc}.col-comps a{text-decoration:underline;text-underline-offset:3px}.col-comps strong{white-space:nowrap}
+.col-ficha{margin:0 auto 18px;border-radius:16px;overflow:hidden;background:#f4f4f7;max-width:420px}.col-ficha img{display:block;width:100%;height:auto}
+@media(max-width:360px){.col-comps li{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 0}.col-comps strong{white-space:normal}}
+.col-specs{margin:0}.col-specs div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #d8d8dc}.col-specs dt{color:#6e6e73}.col-specs dd{margin:0;text-align:right}

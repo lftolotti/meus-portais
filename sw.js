@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v31-relogios-26-dezembro`;
+const cacheName = `${prefix}v32-colecao-publica`;
 const publicFiles = new Set([
   './capa-ed26-knis-koku-seigaiha-37.webp',
   './capa-ed26-nivada-super-antarctic-centenario-38.webp',
@@ -92,9 +92,14 @@ const publicFiles = new Set([
   './radar-nigeria-design-system.png',
   './radar-nz-mercado-online.html',
   './radar-nz-canal-unico.png',
+  './colecao.html',
+  './colecao-cartier.webp',
+  './colecao-cartier-ficha.webp',
+  './colecao-tag-f1.webp',
+  './colecao-tag-f1-ficha.webp',
 ].map(path => new URL(path, scope).href));
 // Exact versioned stylesheet used by Home, also available offline.
-const homeStylesheet = new URL('./portais.css?v=home-colecao-unica-v1', scope).href;
+const homeStylesheet = new URL('./portais.css?v=colecao-publica-v1', scope).href;
 publicFiles.add(homeStylesheet);
 const homeFresh = new Set([scope.href, new URL('./index.html', scope).href, homeStylesheet]);
 
