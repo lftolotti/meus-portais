@@ -420,3 +420,18 @@ a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness
 .card-delta{margin-left:auto;align-self:center;border-radius:999px;padding:4px 9px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .card-delta.positive{background:#e0f3e9;color:#16644d}
 .card-delta.negative{background:#f4e5ec;color:#922e49}
+.col-summary{background:var(--subtle);border-radius:24px;padding:20px 22px 22px;margin:0 0 22px}
+.col-summary h2{font-size:18px;letter-spacing:-.02em;margin:0 0 4px}
+.col-total{font-size:clamp(28px,7vw,38px);font-weight:730;letter-spacing:-.035em;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.col-summary h3{font-size:14px;font-weight:600;color:var(--secondary);margin:20px 0 10px}
+.chart{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 2.2fr auto;align-items:center;gap:10px;font-size:13px}
+.bar-label{line-height:1.25;overflow-wrap:anywhere}
+.bar-track{display:block;height:10px;border-radius:999px;background:#e3e3e8;overflow:hidden}
+.bar-fill{display:block;height:100%;border-radius:999px;background:#1d1d1f}
+.bar-val{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.col-tools{display:grid;gap:10px;margin:0 0 6px}
+.col-search{display:block}
+.col-search input{width:100%;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #d2d2d7;background:#fff;font:inherit;font-size:15px;color:var(--text)}
+.col-search input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:420px){.bar{grid-template-columns:minmax(0,1fr) 1.4fr auto}}
