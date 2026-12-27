@@ -412,3 +412,11 @@ a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness
 .col-specs{margin:0}.col-specs div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #dcdce1}.col-specs div:last-child{border-bottom:0;padding-bottom:2px}.col-specs dt{color:var(--secondary)}.col-specs dd{margin:0;text-align:right}
 .detail-return{margin:26px 0 0}.detail-return a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:#e8e8ed;color:var(--text);text-decoration:none;font-size:15px;font-weight:500}
 @media(max-width:360px){.col-comps li{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 0}.col-comps strong{white-space:normal}.card-text{padding:0 20px 16px}}
+.col-filters{display:flex;gap:8px;overflow-x:auto;padding:0 0 18px;margin:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.col-filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid #d2d2d7;background:#fff;color:#1d1d1f;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.chip[aria-pressed="true"]{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+.chip:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.card-delta{margin-left:auto;align-self:center;border-radius:999px;padding:4px 9px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card-delta.positive{background:#e0f3e9;color:#16644d}
+.card-delta.negative{background:#f4e5ec;color:#922e49}
