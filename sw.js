@@ -1,8 +1,17 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v32-colecao-publica`;
+const cacheName = `${prefix}v33-relogios-27-dezembro`;
 const publicFiles = new Set([
+  './capa-ed27-corniche-visionnaire-retangular-24.webp',
+  './capa-ed27-mickey-bicentenario-1976-bradley.webp',
+  './capa-ed27-seiko-star-time-the-moment-705.webp',
+  './capa-ed27-tag-f1-primeira-geracao-fibra-de-vidro.webp',
+  './foto-ed27-corniche-visionnaire-retangular-24.webp',
+  './foto-ed27-mickey-bicentenario-1976-bradley.webp',
+  './foto-ed27-seiko-star-time-the-moment-705.webp',
+  './foto-ed27-tag-f1-primeira-geracao-fibra-de-vidro.webp',
+
   './capa-ed26-knis-koku-seigaiha-37.webp',
   './capa-ed26-nivada-super-antarctic-centenario-38.webp',
   './capa-ed26-tag-formula1-ceramica-branca-37-2010.webp',
