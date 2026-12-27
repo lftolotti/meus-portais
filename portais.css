@@ -351,6 +351,12 @@ a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness
 [data-radar-art="polonia-acessibilidade-telecom"] .watch-stage{background:#f7f0e5}
 [data-radar-art="polonia-acessibilidade-telecom"] .watch-stage img{object-fit:contain;transform:none}
 
+[data-radar-art="nigeria-design-system"] .watch-stage{background:#ecf3ef}
+[data-radar-art="nigeria-design-system"] .watch-stage img{object-fit:contain;transform:none}
+
+[data-radar-art="nz-mercado-online"] .watch-stage{background:#f8f0e6}
+[data-radar-art="nz-mercado-online"] .watch-stage img{object-fit:contain;transform:none}
+
 .radar-editorial-figure{margin:0}.radar-editorial-figure figcaption{display:grid;gap:4px;padding-top:8px;color:var(--muted);font-size:13px;line-height:1.45}.radar-editorial-figure figcaption a{text-decoration:underline}
 
 [data-radar-art="decidim-design-system-v1"]{--cover:#0e5749;--badge:color-mix(in srgb,#0e5749 78%,#fff);--radar-paper:#eaf2ed;--radar-ink:#0e5749}
@@ -359,8 +365,14 @@ a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness
 [data-radar-art="polonia-acessibilidade-telecom"]{--cover:#713a18;--badge:color-mix(in srgb,#713a18 78%,#fff);--radar-paper:#f7f0e5;--radar-ink:#713a18}
 [data-radar-art="polonia-acessibilidade-telecom"] .watch-stage::after{display:none}
 
+[data-radar-art="nigeria-design-system"]{--cover:#203d36;--badge:color-mix(in srgb,#203d36 78%,#fff);--radar-paper:#ecf3ef;--radar-ink:#203d36}
+[data-radar-art="nigeria-design-system"] .watch-stage::after{display:none}
+
+[data-radar-art="nz-mercado-online"]{--cover:#442f24;--badge:color-mix(in srgb,#442f24 78%,#fff);--radar-paper:#f8f0e6;--radar-ink:#442f24}
+[data-radar-art="nz-mercado-online"] .watch-stage::after{display:none}
+
 .radar-editorial-figure figcaption{color:var(--cover-muted);padding-bottom:14px}.radar-editorial-figure figcaption a{color:inherit;text-underline-offset:3px}
-.radar-main .watch-item:is([data-radar-art="decidim-design-system-v1"],[data-radar-art="polonia-acessibilidade-telecom"]) .watch-caption :is(h3,.watch-item-kind){color:var(--radar-ink)}
+.radar-main .watch-item:is([data-radar-art="decidim-design-system-v1"],[data-radar-art="polonia-acessibilidade-telecom"],[data-radar-art="nigeria-design-system"],[data-radar-art="nz-mercado-online"]) .watch-caption :is(h3,.watch-item-kind){color:var(--radar-ink)}
 
 /* The sole Collection tile spans the section, without a placeholder or empty second column. */
 .portal-home .home-coesa .promotion-grid .home-collection-single{grid-template-columns:minmax(0,1fr);padding:0;background:var(--paper)}

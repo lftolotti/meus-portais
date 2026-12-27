@@ -88,6 +88,10 @@ const publicFiles = new Set([
   './radar-decidim-migracao.png',
   './radar-polonia-acessibilidade-telecom.html',
   './radar-polonia-atendimento.png',
+  './radar-nigeria-design-system.html',
+  './radar-nigeria-design-system.png',
+  './radar-nz-mercado-online.html',
+  './radar-nz-canal-unico.png',
 ].map(path => new URL(path, scope).href));
 // Exact versioned stylesheet used by Home, also available offline.
 const homeStylesheet = new URL('./portais.css?v=home-colecao-unica-v1', scope).href;
