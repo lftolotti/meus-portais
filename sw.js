@@ -93,6 +93,8 @@ const publicFiles = new Set([
   './radar-nz-mercado-online.html',
   './radar-nz-canal-unico.png',
   './colecao.html',
+  './colecao-cartier.html',
+  './colecao-tag-f1.html',
   './colecao-cartier.webp',
   './colecao-cartier-ficha.webp',
   './colecao-tag-f1.webp',
