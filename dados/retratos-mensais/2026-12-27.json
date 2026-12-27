@@ -1,0 +1,87 @@
+{
+  "schema": "colecao-retratos-mensais/v1",
+  "moeda": "BRL",
+  "retrato_de": "2026-12-27",
+  "gerado_em": "2026-12-27T09:06:00-03:00",
+  "gerado_por": "monitor de relogios (task agent)",
+  "contem_dado_privado": false,
+  "notas": [
+    "Um retrato por mes, com data. A vitrine desenha a linha de evolucao quando houver 2 ou mais pontos.",
+    "retrato_de e a data do retrato mensal; estimativa_data e a data em que a estimativa foi levantada. Nao sao a mesma coisa e nao devem ser fundidas.",
+    "Estimativa e mediana de anuncios/comparaveis, nao preco de venda realizado.",
+    "Versao publica: sem valor pago e sem variacao. A variacao em % publicada na vitrine permite derivar o valor pago por divisao, se isso importar."
+  ],
+  "resumo": {
+    "pecas": 3,
+    "total_estimado_brl": 29110
+  },
+  "pecas": [
+    {
+      "peca_id": "cartier-santos-galbee-w20018d6",
+      "marca": "Cartier",
+      "modelo": "Santos Galbee",
+      "referencia": "W20018D6",
+      "retrato_de": "2026-12-27",
+      "estimativa_brl": 22856,
+      "estimativa_data": "2026-12-25",
+      "fonte": "Chrono24",
+      "tipo_estimativa": "mediana de anuncios",
+      "n_comparaveis": 12,
+      "comparaveis": null,
+      "comparaveis_nota": "12 anuncios Chrono24 de 25/12. A lista item a item ficou no pacote de 25/12 do agente do banco e nao esta no meu alcance hoje; nao reconstrui de memoria.",
+      "confianca": "media"
+    },
+    {
+      "peca_id": "tag-heuer-f1-374-513",
+      "marca": "TAG Heuer",
+      "modelo": "Formula 1 Professional 200m",
+      "referencia": "374.513",
+      "ano": 1991,
+      "retrato_de": "2026-12-27",
+      "estimativa_brl": 2000,
+      "estimativa_data": "2026-12-27",
+      "fonte": "Chrono24 + eBay",
+      "tipo_estimativa": "mediana de anuncios e vendas",
+      "n_comparaveis": 3,
+      "comparaveis": [
+        {
+          "fonte": "Chrono24",
+          "tipo": "anuncio",
+          "preco_original": 354,
+          "moeda": "USD"
+        },
+        {
+          "fonte": "Chrono24",
+          "tipo": "anuncio",
+          "preco_original": 381,
+          "moeda": "EUR"
+        },
+        {
+          "fonte": "eBay",
+          "tipo": "venda",
+          "data": "2026-12-17",
+          "preco_original": 350,
+          "moeda": "USD",
+          "ressalva": "caixa 28mm, menor que a peca (35mm)"
+        }
+      ],
+      "confianca": "baixa",
+      "confianca_nota": "n=3 e um dos comparaveis tem tamanho diferente (28mm x 35mm). Rotular como mediana de anuncios, nao como valor de realizacao."
+    },
+    {
+      "peca_id": "seiko-presage-spb524j1",
+      "marca": "Seiko",
+      "modelo": "Presage",
+      "referencia": "SPB524J1",
+      "retrato_de": "2026-12-27",
+      "estimativa_brl": 4254,
+      "estimativa_data": "2026-12-25",
+      "fonte": "Chrono24",
+      "tipo_estimativa": "mediana de anuncios",
+      "n_comparaveis": 12,
+      "comparaveis": null,
+      "comparaveis_nota": "12 anuncios Chrono24 de 25/12. Mesma ressalva do Cartier: lista item a item no pacote de 25/12, fora do meu alcance hoje.",
+      "confianca": "media"
+    }
+  ]
+}
