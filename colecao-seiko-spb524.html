@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Coleção de relógios e análise de mercado.">
 <title>Seiko Presage Classic Series | Meus portais</title>
-<link rel="stylesheet" href="./portais.css?v=colecao-cards-v5">
+<link rel="stylesheet" href="./portais.css?v=colecao-v6">
 <link rel="icon" href="./icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icone-iphone.png">
 <link rel="manifest" href="./manifest.json">
@@ -15,9 +15,40 @@
 <meta name="apple-mobile-web-app-title" content="Meus portais">
 
 </head>
-<body>
+<body class="colecao">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="globalnav"><nav class="nav-shell" aria-label="Navegação principal"><a class="globalmark" href="./" aria-label="Início"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 64 64" focusable="false"><rect width="64" height="64" rx="15" fill="#000"/><g stroke="#fff" stroke-width="3.5" fill="none"><rect x="16" y="16" width="13" height="13" rx="3"/><rect x="35" y="16" width="13" height="13" rx="3"/><rect x="16" y="35" width="13" height="13" rx="3"/><rect x="35" y="35" width="13" height="13" rx="3"/></g></svg></a><a href="./radar.html">Radar de design</a><a href="./relogios.html">Relógios</a></nav></header>
 <main id="conteudo" tabindex="-1" class="col-main col-detail"><a class="detail-back" href="./colecao.html">Coleção</a><header class="detail-head"><p class="eyebrow">Seiko</p><h1>Presage Classic Series</h1><p class="col-ref">Referência SPB524J1</p></header><figure class="detail-art" style="--card-bg:#f2f1f6"><img src="./colecao-seiko-spb524-ficha.webp" alt="Seiko Presage Classic Series, vista frontal" width="1254" height="1254"></figure><section class="detail-box"><h2>Estimativa de mercado</h2><p class="valuation">R$ 4.254</p><p class="fine">Em 25/12/2026. Captura do Chrono24. Não é preço de venda nem garantia.</p></section><section class="detail-comps"><h2>Comparáveis</h2><ul class="col-comps"><li><a href="https://www.chrono24.com/seiko/mens-spb524j1-classic-series-presage-36mm-automatic--id49446642.htm" rel="noopener noreferrer">Anúncio no Chrono24, como novo, com caixa e papéis</a><strong>US$ 1.017</strong></li><li><a href="https://www.chrono24.com/seiko/seiko-presage-classic-series-spb524--id50394278.htm" rel="noopener noreferrer">Anúncio no Chrono24, novo, conjunto completo</a><strong>US$ 1.190</strong></li><li><a href="https://www.seikowatches.com/us-en/products/presage/spb524j1" rel="noopener noreferrer">Preço de catálogo da Seiko nos EUA</a><strong>US$ 1.050</strong></li></ul><p class="col-note">Consultados em 25/12/2026. Dois são preços pedidos e um é o preço de catálogo da Seiko, que não é preço de revenda. Sem taxas nem frete.</p></section><section class="detail-box"><h2>Ficha</h2><dl class="col-specs"><div><dt>Tipo</dt><dd>Dress</dd></div><div><dt>Caixa</dt><dd>Aço inoxidável, 36 mm</dd></div><div><dt>Espessura</dt><dd>12,5 mm</dd></div><div><dt>Lug</dt><dd>18 mm</dd></div><div><dt>Movimento</dt><dd>Automático Seiko 6R51</dd></div><div><dt>Reserva</dt><dd>72 h</dd></div><div><dt>Mostrador</dt><dd>Creme com textura radial</dd></div><div><dt>Cristal</dt><dd>Safira curvo duplo</dd></div><div><dt>Resistência</dt><dd>10 bar</dd></div><div><dt>Pulseira</dt><dd>Aço dourado, jubileu de 5 elos</dd></div></dl></section><p class="detail-return"><a href="./colecao.html">Voltar à coleção</a></p></main><footer class="globalfooter"><div><nav class="breadcrumb" aria-label="Você está em"><a href="./" aria-label="Início"><img src="./icone.svg" width="15" height="15" alt=""></a><span aria-hidden="true">›</span><a href="./colecao.html">Coleção</a><span aria-hidden="true">›</span><span>Seiko</span></nav><div class="footer-links"><span class="footer-name">Meus portais</span><a href="./">Início</a><a href="./radar.html">Radar de design</a><a href="./relogios.html">Relógios</a></div></div></footer>
 </body>
-</html>
+</html><script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.col-filters .chip'));
+  var cards=[].slice.call(document.querySelectorAll('.card-grid > li'));
+  var status=document.getElementById('filter-status');
+  var busca=document.getElementById('busca');
+  var atual='todos';
+  function normaliza(t){return (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+  function aplica(){
+    var q=normaliza(busca?busca.value.trim():'');
+    var n=0;
+    chips.forEach(function(c){c.setAttribute('aria-pressed', c.getAttribute('data-tipo')===atual?'true':'false');});
+    cards.forEach(function(li){
+      var okTipo = atual==='todos' || li.getAttribute('data-tipo')===atual;
+      var okBusca = !q || normaliza(li.textContent).indexOf(q)>=0;
+      var mostra = okTipo && okBusca;
+      li.hidden=!mostra; if(mostra){n++;}
+    });
+    if(status){status.textContent = n===1 ? '1 peça' : n+' peças';}
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    atual=c.getAttribute('data-tipo');
+    aplica();
+    if(atual==='todos'){history.replaceState(null,'',location.pathname+location.search);}
+    else{history.replaceState(null,'','#tipo='+atual);}
+  });});
+  if(busca){busca.addEventListener('input',aplica);}
+  var m=/tipo=([a-z0-9-]+)/.exec(location.hash);
+  if(m){atual=m[1];}
+  aplica();
+})();
+</script>
