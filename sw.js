@@ -14,7 +14,6 @@ const publicFiles = new Set([
 
   './home-relogios-coeso.webp',
   './home-colecao-coeso.webp',
-  './home-saude-coeso.webp',
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
   './capa-ed25-tag-f1-calibre-5-calibre-16-o-que-mudou.webp',
@@ -91,7 +90,7 @@ const publicFiles = new Set([
   './radar-polonia-atendimento.png',
 ].map(path => new URL(path, scope).href));
 // Exact versioned stylesheet used by Home, also available offline.
-const homeStylesheet = new URL('./portais.css?v=home-espaco-secoes', scope).href;
+const homeStylesheet = new URL('./portais.css?v=home-colecao-unica-v1', scope).href;
 publicFiles.add(homeStylesheet);
 const homeFresh = new Set([scope.href, new URL('./index.html', scope).href, homeStylesheet]);
 

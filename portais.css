@@ -361,3 +361,9 @@ a.portal-private-feature:hover{color:#fff;text-decoration:none;filter:brightness
 
 .radar-editorial-figure figcaption{color:var(--cover-muted);padding-bottom:14px}.radar-editorial-figure figcaption a{color:inherit;text-underline-offset:3px}
 .radar-main .watch-item:is([data-radar-art="decidim-design-system-v1"],[data-radar-art="polonia-acessibilidade-telecom"]) .watch-caption :is(h3,.watch-item-kind){color:var(--radar-ink)}
+
+/* The sole Collection tile spans the section, without a placeholder or empty second column. */
+.portal-home .home-coesa .promotion-grid .home-collection-single{grid-template-columns:minmax(0,1fr);padding:0;background:var(--paper)}
+.portal-home .home-coesa .home-collection-single .private-editorial{aspect-ratio:1.62;padding:18px 16px 13px}
+.portal-home .home-coesa .home-collection-single .private-editorial img{object-position:center 52%}
+@media(min-width:740px){.portal-home .home-coesa .home-collection-single .private-editorial{aspect-ratio:2.8;padding:24px 20px 18px}}
