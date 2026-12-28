@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v47-colecao-mickey-sii`;
+const cacheName = `${prefix}v48-colecao-michael-graves`;
 const publicFiles = new Set([
   './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
   './capa-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
@@ -82,6 +82,9 @@ const publicFiles = new Set([
   './colecao-mickey-club.webp',
   './colecao-mickey-club-ficha.webp',
   './colecao-mickey-club.html',
+  './colecao-michael-graves.webp',
+  './colecao-michael-graves-ficha.webp',
+  './colecao-michael-graves.html',
   './edicoes.js',
   './filtros-relogios.js',
   './foto-ed25-barkoutsiders-naval-watch-howl003.webp',
