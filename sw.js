@@ -1,8 +1,17 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v35-radar-28-dezembro-2026-12-28`;
+const cacheName = `${prefix}v36-relogios-28-dezembro-2026-12-28`;
 const publicFiles = new Set([
+  './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
+  './capa-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
+  './capa-ed28-seiko-presage-hcb012-hcb013-jardim-de-inverno.webp',
+  './capa-ed28-tag-f1-nome-veio-da-mclaren.webp',
+  './foto-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
+  './foto-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
+  './foto-ed28-seiko-presage-hcb012-hcb013-jardim-de-inverno.webp',
+  './foto-ed28-tag-f1-nome-veio-da-mclaren.webp',
+
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
   './capa-ed25-tag-f1-calibre-5-calibre-16-o-que-mudou.webp',
