@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v39-colecao-orient-ra-ac0r04n`;
+const cacheName = `${prefix}v40-colecao-sugess-s465-sr-s`;
 const publicFiles = new Set([
   './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
   './capa-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
@@ -61,6 +61,9 @@ const publicFiles = new Set([
  './colecao-orient-ra-ac0r04n.html',
  './colecao-orient-ra-ac0r04n.webp',
  './colecao-orient-ra-ac0r04n-ficha.webp',
+  './colecao-sugess-s465-sr-s.html',
+  './colecao-sugess-s465-sr-s.webp',
+  './colecao-sugess-s465-sr-s-ficha.webp',
   './edicoes.js',
   './filtros-relogios.js',
   './foto-ed25-barkoutsiders-naval-watch-howl003.webp',
