@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v48-colecao-michael-graves`;
+const cacheName = `${prefix}v49-colecao-michael-graves`;
 const publicFiles = new Set([
   './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
   './capa-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
