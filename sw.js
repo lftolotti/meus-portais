@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v33-relogios-27-dezembro-2026-12-27`;
+const cacheName = `${prefix}v34-relogios-28-dezembro-2026-12-28`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -39,6 +39,9 @@ const publicFiles = new Set([
  './colecao-tag-wa1211-ficha.webp',
  './colecao-tag-f1-381513.html',
  './colecao-tag-f1-381513.webp',
+ './colecao-tag-f1-385513-ficha.webp',
+ './colecao-tag-f1-385513.html',
+ './colecao-tag-f1-385513.webp',
  './colecao-tag-f1-381513-ficha.webp',
  './colecao-tag-wa1211.html',
  './colecao-tag-wa1211.webp',
