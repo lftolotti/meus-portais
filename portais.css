@@ -527,3 +527,11 @@ body.colecao{background:#f2f2f7}
 .card-status.cacando{background:#e0edfc;color:#184673}
 .card-status.confirmar{background:#fdf1d6;color:#7a5209}
 @media(max-width:380px){.col-tabs [role=tab]{font-size:14px;gap:5px}.col-tab-n{font-size:12px}}
+
+.desejo-line{display:flex;align-items:center;gap:0;margin-top:5px;flex-wrap:nowrap}
+.desejo-line .card-val{flex:0 0 auto}
+.desejo-tag{margin-left:auto;flex:0 0 auto;border-radius:999px;padding:4px 9px;font-size:13px;font-weight:700;white-space:nowrap;background:#e8e8ed;color:#3c3c43}
+.desejo-tag.otimo{background:#e0f3e9;color:#16644d}
+.desejo-tag.bom{background:#e0edfc;color:#184673}
+.desejo-tag.razoavel{background:#fdf1d6;color:#7a5209}
+.desejo-tag.ruim{background:#fbe3e5;color:#a4232b}
