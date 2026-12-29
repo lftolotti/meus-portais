@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v69-cartier-fotos`;
+const cacheName = `${prefix}v70-anders-ac1`;
 const publicFiles = new Set([
  './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
  './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -20,7 +20,10 @@ const publicFiles = new Set([
  './capa-ed28-seiko-presage-hcb012-hcb013-jardim-de-inverno.webp',
  './capa-ed28-tag-f1-nome-veio-da-mclaren.webp',
  './colecao-bradley-mickey-ficha.webp',
- './colecao-bradley-mickey.html',
+ './colecao-anders-ac1-ficha.webp',
+'./colecao-anders-ac1.html',
+'./colecao-anders-ac1.webp',
+'./colecao-bradley-mickey.html',
  './colecao-bradley-mickey.webp',
  './colecao-cartier-ficha.webp',
  './colecao-cartier.html',
