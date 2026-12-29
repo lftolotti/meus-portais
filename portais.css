@@ -511,3 +511,19 @@ body.colecao{background:#f2f2f7}
 .col-tools-row .col-search{flex:1 1 auto;min-width:0}
 .chip-sort{min-height:44px;padding:0 15px;border:0;background:#e3e3e8;color:#16171c;font-size:14px;font-weight:500;white-space:nowrap}
 .chip-sort[aria-pressed="true"]{background:#1d1d1f;border-color:#1d1d1f;color:#fff}
+
+/* Coleção e Desejos: a two-tab switcher at the top of the collection screen, and the wish grid. */
+.col-tabs{display:flex;gap:2px;margin:2px 0 18px;padding:3px;background:#e3e3e8;border-radius:12px}
+.col-tabs [role=tab]{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border:0;border-radius:9px;background:transparent;color:#3c3c43;font:inherit;font-size:15px;font-weight:600;letter-spacing:-.012em}
+.col-tabs [role=tab][aria-selected=true]{background:#fff;color:#16171c;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.col-tabs [role=tab]:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+.col-tab-n{font-size:13px;font-weight:600;color:#8e8e93;font-variant-numeric:tabular-nums}
+.col-tabs [role=tab][aria-selected=true] .col-tab-n{color:#51555e}
+.col-desejos-head .desejos-lede{margin:2px 0 0;font-size:17px;line-height:1.35;letter-spacing:-.012em}
+.col-desejos-head .fine{margin-top:10px}
+.card-desejo{cursor:default}
+.card-desejo:hover .card-name{text-decoration:none}
+.card-status{display:inline-block;margin-top:6px;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;background:#e8e8ed;color:#3c3c43}
+.card-status.cacando{background:#e0edfc;color:#184673}
+.card-status.confirmar{background:#fdf1d6;color:#7a5209}
+@media(max-width:380px){.col-tabs [role=tab]{font-size:14px;gap:5px}.col-tab-n{font-size:12px}}
