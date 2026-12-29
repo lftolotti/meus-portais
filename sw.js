@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v60-lorus-feiticeiro-fotos`;
+const cacheName = `${prefix}v61-disney-quartz-mickey`;
 const publicFiles = new Set([
  './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
  './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -141,6 +141,9 @@ const publicFiles = new Set([
  './colecao-seiko-5000-7000-mickey.webp',
  './colecao-seiko-5000-7000-mickey-ficha.webp',
  './colecao-seiko-5000-7000-mickey.html',
+ './colecao-disney-quartz-mickey.webp',
+ './colecao-disney-quartz-mickey-ficha.webp',
+ './colecao-disney-quartz-mickey.html',
  './portais.css',
  './portal-capa.svg',
  './radar-acm-lojas.html',
