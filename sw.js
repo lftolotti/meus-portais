@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v74-fc-final`;
+const cacheName = `${prefix}v76-quatro-2026-12-29`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -43,9 +43,6 @@ const publicFiles = new Set([
   './colecao-fc-270-ficha.webp',
   './colecao-fc-270.html',
   './colecao-fc-270.webp',
-  './colecao-kiwame-mune.html',
-  './colecao-kiwame-mune-ficha.webp',
-  './colecao-kiwame-mune.webp',
   './colecao-grand-seiko-sbgw231-ficha.webp',
   './colecao-grand-seiko-sbgw231.html',
   './colecao-grand-seiko-sbgw231.webp',
@@ -58,6 +55,9 @@ const publicFiles = new Set([
   './colecao-ingersoll-mod-mickey-ficha.webp',
   './colecao-ingersoll-mod-mickey.html',
   './colecao-ingersoll-mod-mickey.webp',
+  './colecao-kiwame-mune-ficha.webp',
+  './colecao-kiwame-mune.html',
+  './colecao-kiwame-mune.webp',
   './colecao-lorus-mickey-dourado-ficha.webp',
   './colecao-lorus-mickey-dourado.html',
   './colecao-lorus-mickey-dourado.webp',
