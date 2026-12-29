@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v89-desejos`;
+const cacheName = `${prefix}v90-desejos`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -168,6 +168,9 @@ const publicFiles = new Set([
   './desejo-472513.html',
   './desejo-tag-472-card.webp',
   './desejo-tag-472-frontal.webp',
+  './desejo-sbgx265.html',
+  './desejo-gs-sbgx265-card.webp',
+  './desejo-gs-sbgx265-frontal.webp',
   './chrono24.webp',
   './ebay.webp',
   './edicoes.js',
