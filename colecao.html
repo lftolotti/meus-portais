@@ -205,6 +205,11 @@
       if(n){e.preventDefault();mostra(n.id.replace('tab-',''),true);}
     });
   });
+  window.addEventListener('hashchange',function(){
+    if(/^#desejos/.test(location.hash)){mostra('desejos');}
+    else if(/^#tipo=/.test(location.hash)){guardado=location.hash;mostra('colecao');}
+    else{mostra('colecao');}
+  });
   if(/^#tipo=/.test(location.hash)){guardado=location.hash;}
   if(/^#desejos/.test(location.hash)){mostra('desejos');}
   else{mostra('colecao');}
