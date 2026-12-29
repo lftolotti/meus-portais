@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v78-ed29`;
+const cacheName = `${prefix}v79-radar29`;
 const publicFiles = new Set([
  './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
  './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -179,12 +179,14 @@ const publicFiles = new Set([
  './portal-capa.svg',
  './radar-acm-lojas.html',
  './radar-acm-lojas.webp',
+ './radar-atendimento-acessivel.png',
  './radar-browserstack-leitores-tela.html',
  './radar-browserstack-leitores-tela.webp',
  './radar-china-gbt37668.html',
  './radar-china-gbt37668.webp',
  './radar-decidim-design-system-v1.html',
  './radar-decidim-migracao.png',
+ './radar-espanha-atendimento-acessivel.html',
  './radar-euro-digital-acessivel.html',
  './radar-euro-digital.png',
  './radar-figma-diretrizes.html',
@@ -195,6 +197,8 @@ const publicFiles = new Set([
  './radar-nigeria-design-system.png',
  './radar-nz-canal-unico.png',
  './radar-nz-mercado-online.html',
+ './radar-pace-benchmark-ia.html',
+ './radar-pace-benchmark.png',
  './radar-polonia-acessibilidade-telecom.html',
  './radar-polonia-atendimento.png',
  './radar-validacao-cognitiva-andaluzia.html',
