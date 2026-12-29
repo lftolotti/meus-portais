@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v77`;
+const cacheName = `${prefix}v78-ed29`;
 const publicFiles = new Set([
  './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
  './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -19,6 +19,10 @@ const publicFiles = new Set([
  './capa-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
  './capa-ed28-seiko-presage-hcb012-hcb013-jardim-de-inverno.webp',
  './capa-ed28-tag-f1-nome-veio-da-mclaren.webp',
+ './capa-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
+ './capa-ed29-horage-revolution-3-superjust-microreg.webp',
+ './capa-ed29-rolex-aumento-2027-so-no-aco.webp',
+ './capa-ed29-tag-f1-2004-volta-e-o-nome-no-mostrador.webp',
  './colecao-anders-ac1-ficha.webp',
  './colecao-anders-ac1.html',
  './colecao-anders-ac1.webp',
@@ -152,6 +156,10 @@ const publicFiles = new Set([
  './foto-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
  './foto-ed28-seiko-presage-hcb012-hcb013-jardim-de-inverno.webp',
  './foto-ed28-tag-f1-nome-veio-da-mclaren.webp',
+ './foto-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
+ './foto-ed29-horage-revolution-3-superjust-microreg.webp',
+ './foto-ed29-rolex-aumento-2027-so-no-aco.webp',
+ './foto-ed29-tag-f1-2004-volta-e-o-nome-no-mostrador.webp',
  './home-colecao-coeso.webp',
  './home-relogios-coeso.webp',
  './icone-192.png',
