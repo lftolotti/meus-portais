@@ -108,6 +108,62 @@
     }
   }
   if(ordemBtn){ordemBtn.addEventListener('click',function(){ordem = ordem===1?2:1; ordena();});}
+  // cabecalho reativo ao filtro e a busca
+  var cabTotal=document.querySelector('.col-total');
+  var cabFine=document.querySelector('.col-card .fine');
+  var cabFoot=document.querySelector('.col-foot');
+  var cabPct=cabFoot?cabFoot.querySelector('strong'):null;
+  var cabCount=cabFoot?cabFoot.querySelector('span[aria-label]'):null;
+  var cabDelta=document.querySelector('.col-perf-delta');
+  var cabDeltaBase=cabDelta?cabDelta.textContent:'';
+  var NUM=['zero','uma','duas','três','quatro','cinco','seis','sete','oito','nove','dez'];
+  function milhares(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  function atualizaCabecalho(){
+    var vis=cards.filter(function(li){return !li.hidden;});
+    var total=0,pago=0,pres=0,est=0,presValor=0;
+    vis.forEach(function(li){
+      var v=+li.getAttribute('data-valor')||0; total+=v; est++;
+      var d=li.querySelector('.card-delta');
+      var m=d?/([+-])([\d,]+)%/.exec(d.textContent):null;
+      if(!m){pres++;presValor+=v;return;}
+      var p=parseFloat(m[2].replace(',','.'))/100*(m[1]==='+'?1:-1);
+      if(p<=-1)return;
+      pago+=v/(1+p);
+    });
+    var filtrado=vis.length!==cards.length;
+    if(cabTotal){cabTotal.textContent='R$ '+milhares(total);}
+    if(cabFine){
+      if(!est){cabFine.textContent='Nenhuma peça com esses filtros.';}
+      else{
+        var base;
+        if(!filtrado){base='Soma das estimativas de mercado de '+est+' peças';}
+        else if(est===1){base='Soma da estimativa de mercado desta peça';}
+        else{base='Soma das estimativas de mercado das '+est+' peças deste recorte';}
+        var gp='';
+        if(pres){
+          if(est===pres){gp=' (de presente, fora da variação)';}
+          else{gp=', '+(pres===1?'uma delas':(pres<=10?NUM[pres]:pres)+' delas')+' de presente e fora da variação';}
+        }
+        cabFine.textContent=base+gp+'. Não é preço de venda nem garantia.';
+      }
+    }
+    if(cabPct){
+      if(pago>0){
+        var r=(total-presValor)/pago-1;
+        cabPct.textContent=(r>=0?'+':'-')+(Math.abs(r)*100).toFixed(1).replace('.',',')+'%';
+        cabPct.className=r>=0?'up':'down';
+      }else{cabPct.textContent='—';cabPct.className='';}
+    }
+    if(cabCount){
+      cabCount.textContent=est+'/'+est;
+      cabCount.setAttribute('aria-label',est+' de '+est+' com estimativa');
+    }
+    if(cabDelta){cabDelta.textContent=filtrado?(cabDeltaBase+' · coleção inteira'):cabDeltaBase;}
+  }
+  var aplicaSemCabecalho=aplica;
+  aplica=function(){aplicaSemCabecalho();atualizaCabecalho();};
+  if(busca){busca.addEventListener('input',function(){atualizaCabecalho();});}
+  chips.forEach(function(c){c.addEventListener('click',function(){atualizaCabecalho();});});
   ordena();
   aplica();
 })();
