@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Formula 1 387.513 | Meus portais</title>
 <link rel="stylesheet" href="./portais.css?v=desejos-v1">
+<link rel="stylesheet" href="./desejos-ui.css?v=1">
 <style>
 .est-tag.otimo{background:#e0f3e9;color:#16644d}
 .est-tag.bom{background:#e0edfc;color:#184673}
@@ -26,7 +27,7 @@
 .vazio{margin:6px 0 0;font-size:14px;color:#6e6e73}
 </style>
 </head>
-<body class="colecao">
+<body class="colecao" data-desejo="387513">
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="globalnav"><nav class="nav-shell" aria-label="Navegação principal"><a class="globalmark" href="./" aria-label="Início"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 64 64" focusable="false"><rect width="64" height="64" rx="15" fill="#000"/><g stroke="#fff" stroke-width="3.5" fill="none"><rect x="16" y="16" width="13" height="13" rx="3"/><rect x="35" y="16" width="13" height="13" rx="3"/><rect x="16" y="35" width="13" height="13" rx="3"/><rect x="35" y="35" width="13" height="13" rx="3"/></g></svg></a><a href="./radar.html">Radar de design</a><a href="./relogios.html">Relógios</a></nav></header>
 <main id="conteudo" tabindex="-1" class="col-main col-detail">
@@ -50,6 +51,16 @@
 <li class="anuncio" data-preco="3691" data-tipo="compra" data-check="0" data-fonte="ebay"><a class="anuncio-card" href="https://www.ebay.com/itm/860215561266" target="_blank" rel="noopener"><img class="anuncio-logo" src="./ebay.webp" alt="eBay" width="44" height="44"><span class="anuncio-body"><span class="anuncio-titulo">Tag Heuer 35mm Men's Formula 1 White/ Blue F1 Swiss Quartz Watch- Ref: 387.513</span><span class="anuncio-preco">R$ 3.691</span></span><span class="anuncio-tag compra">Compra</span></a></li>
 </ul>
 <p class="vazio" id="vazio" hidden>Nenhum anúncio com esses filtros.</p>
+<div class="desejo-actions">
+<button type="button" class="button-secondary" id="btn-comprei">Comprei esse rel&oacute;gio</button>
+<button type="button" class="button-icon" id="btn-excluir" aria-label="Excluir esse rel&oacute;gio da lista de desejos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2M6.5 7l.8 12.2a1.6 1.6 0 0 0 1.6 1.5h6.2a1.6 1.6 0 0 0 1.6-1.5L18.5 7"/><path d="M10 11v6M14 11v6"/></svg></button>
+</div><div class="modal" id="modal-comprei" hidden role="dialog" aria-modal="true" aria-labelledby="mc">
+<div class="modal-card"><p id="mc">Adicionar esse rel&oacute;gio a cole&ccedil;&atilde;o?</p>
+<div class="modal-actions"><button type="button" class="sim">Sim</button><button type="button">N&atilde;o</button></div></div></div>
+<div class="modal" id="modal-excluir" hidden role="dialog" aria-modal="true" aria-labelledby="mx">
+<div class="modal-card"><p id="mx">Deseja excluir esse rel&oacute;gio da lista de desejos?</p>
+<div class="modal-actions"><button type="button" class="sim">Sim</button><button type="button">N&atilde;o</button></div></div></div>
+<script src="./desejos-ui.js"></script>
 </main>
 <footer class="globalfooter"><div><nav class="breadcrumb" aria-label="Você está em"><a href="./" aria-label="Início"><img src="./icone.svg" width="15" height="15" alt=""></a><span aria-hidden="true">›</span><a href="./colecao.html">Coleção</a><span aria-hidden="true">›</span><a href="./colecao.html#desejos">Desejos</a><span aria-hidden="true">›</span><span>Formula 1 387.513</span></nav><div class="footer-links"><span class="footer-name">Meus portais</span><a href="./">Início</a><a href="./radar.html">Radar de design</a><a href="./relogios.html">Relógios</a></div></div></footer>
 <script>
