@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v56-colecao-orient-3star-469ss083f-2026-12-28`;
+const cacheName = `${prefix}v56-colecao-orient-3star-469ss083f`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -172,7 +172,9 @@ const publicFiles = new Set([
   './relogios.html',
   './site.css',
   './',
-].map(path => new URL(path, scope).href));
+  './colecao-orient-3star-469ss083f.html',
+  './colecao-orient-3star-469ss083f.webp',
+  './colecao-orient-3star-469ss083f-ficha.webp',].map(path => new URL(path, scope).href));
 // Exact versioned stylesheet used by Home, also available offline.
 const homeStylesheet = new URL('./portais.css?v=colecao-publica-v1', scope).href;
 publicFiles.add(homeStylesheet);
