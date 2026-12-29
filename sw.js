@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v64-tag-f1-laranja`;
+const cacheName = `${prefix}v65-seiko-sbtr053`;
 const publicFiles = new Set([
  './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
  './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -67,6 +67,9 @@ const publicFiles = new Set([
  './colecao-seiko-5-mickey-ficha.webp',
  './colecao-seiko-5-mickey.html',
  './colecao-seiko-5-mickey.webp',
+ './colecao-seiko-sbtr053-ficha.webp',
+ './colecao-seiko-sbtr053.html',
+ './colecao-seiko-sbtr053.webp',
  './colecao-seiko-spb524-ficha.webp',
  './colecao-seiko-spb524.html',
  './colecao-seiko-spb524.webp',
