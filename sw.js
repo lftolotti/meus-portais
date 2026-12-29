@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v76-quatro-2026-12-29`;
+const cacheName = `${prefix}v76-quatro`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -34,6 +34,12 @@ const publicFiles = new Set([
   './colecao-casio-a700wm-7a-ficha.webp',
   './colecao-casio-a700wm-7a.html',
   './colecao-casio-a700wm-7a.webp',
+  './colecao-casio-ca53w-ficha.webp',
+  './colecao-casio-ca53w.html',
+  './colecao-casio-ca53w.webp',
+  './colecao-casio-f91w-ficha.webp',
+  './colecao-casio-f91w.html',
+  './colecao-casio-f91w.webp',
   './colecao-champion-bob-esponja-ficha.webp',
   './colecao-champion-bob-esponja.html',
   './colecao-champion-bob-esponja.webp',
@@ -73,6 +79,9 @@ const publicFiles = new Set([
   './colecao-mickey-club-ficha.webp',
   './colecao-mickey-club.html',
   './colecao-mickey-club.webp',
+  './colecao-omega-seamaster-ficha.webp',
+  './colecao-omega-seamaster.html',
+  './colecao-omega-seamaster.webp',
   './colecao-orient-3star-469ss083f-ficha.webp',
   './colecao-orient-3star-469ss083f.html',
   './colecao-orient-3star-469ss083f.webp',
@@ -91,6 +100,9 @@ const publicFiles = new Set([
   './colecao-seiko-sbtr053-ficha.webp',
   './colecao-seiko-sbtr053.html',
   './colecao-seiko-sbtr053.webp',
+  './colecao-seiko-seikomatic-r-ficha.webp',
+  './colecao-seiko-seikomatic-r.html',
+  './colecao-seiko-seikomatic-r.webp',
   './colecao-seiko-spb524-ficha.webp',
   './colecao-seiko-spb524.html',
   './colecao-seiko-spb524.webp',
@@ -156,6 +168,7 @@ const publicFiles = new Set([
   './materia-radar-meta-agentes.webp',
   './pautas-relogios.html',
   './portais.css',
+  './portais.css?v=colecao-publica-v1',
   './portal-capa.svg',
   './radar-acm-lojas.html',
   './radar-acm-lojas.webp',
@@ -187,12 +200,7 @@ const publicFiles = new Set([
   './relogios-microbrands.html',
   './relogios.html',
   './site.css',
-  './',
-].map(path => new URL(path, scope).href));
-// Exact versioned stylesheet used by Home, also available offline.
-const homeStylesheet = new URL('./portais.css?v=colecao-publica-v1', scope).href;
-publicFiles.add(homeStylesheet);
-const homeFresh = new Set([scope.href, new URL('./index.html', scope).href, homeStylesheet]);
+]);
 
 self.addEventListener('install', event => {
  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(
