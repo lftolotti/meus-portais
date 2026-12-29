@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v53-colecao-lorus-mickey-feiticeiro`;
+const cacheName = `${prefix}v54-colecao-champion-bob-esponja`;
 const publicFiles = new Set([
   './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
   './capa-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
@@ -97,6 +97,9 @@ const publicFiles = new Set([
   './colecao-lorus-mickey-feiticeiro.webp',
   './colecao-lorus-mickey-feiticeiro-ficha.webp',
   './colecao-lorus-mickey-feiticeiro.html',
+  './colecao-champion-bob-esponja.webp',
+  './colecao-champion-bob-esponja-ficha.webp',
+  './colecao-champion-bob-esponja.html',
   './edicoes.js',
   './filtros-relogios.js',
   './foto-ed25-barkoutsiders-naval-watch-howl003.webp',
