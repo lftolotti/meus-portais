@@ -7,9 +7,9 @@
 .spec-row dt{color:#6e6e73;margin:0}
 .spec-row dd{margin:0;text-align:right;font-weight:500;color:#16171c}
 .desejo-actions{display:flex;align-items:center;gap:10px;margin-top:18px;width:100%}
-.button-secondary{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#ebebf0;color:#0071e3;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-.button-secondary:hover{background:#e2e2e9}
-.button-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:#ebebf0;color:#d93a3a;cursor:pointer}
+.button-secondary{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#fff;color:#0071e3;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.button-secondary:hover{background:#fbfbfd}
+.button-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#d93a3a;cursor:pointer}
 .button-icon:hover{background:#fbe3e5;color:#c22f2f}
 .button-icon svg{width:20px;height:20px}
 .desejo-aviso{background:#fff;border-radius:20px;padding:16px 18px;margin-top:12px;font-size:15px;color:#16171c}
