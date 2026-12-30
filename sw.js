@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v108-ed30`;
+const cacheName = `${prefix}v109-ed30`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -185,6 +185,10 @@ const publicFiles = new Set([
   './ebay.webp',
   './edicoes.js',
   './filtros-relogios.js',
+  './capa-ed30-mickey-seiko-lorus-depois-de-1987.webp',
+  './capa-ed30-tag-f1-night-diver-mostrador-inteiro-lume.webp',
+  './capa-ed30-timex-atelier-m1a-ti-cronografo-automatico.webp',
+  './capa-ed30-tuseno-shellback-gmt-microbrand-sueco.webp',
   './foto-ed30-mickey-seiko-lorus-depois-de-1987.webp',
   './foto-ed30-tag-f1-night-diver-mostrador-inteiro-lume.webp',
   './foto-ed30-timex-atelier-m1a-ti-cronografo-automatico.webp',
