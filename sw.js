@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v110-ref`;
+const cacheName = `${prefix}v111-radar30`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -181,6 +181,11 @@ const publicFiles = new Set([
   './desejo-tag-wby1111-frontal.webp',
   './desejos-ui.css',
   './copia-ref.js',
+  './volta-scroll.js',
+  './radar-rgaa5-beta.html',
+  './radar-rgaa5-beta.png',
+  './radar-ucrania-acessibilidade-municipios.html',
+  './radar-ucrania-acessibilidade.png',
   './desejos-ui.js',
   './chrono24.webp',
   './ebay.webp',

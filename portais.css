@@ -536,3 +536,24 @@ body.colecao{background:#f2f2f7}
 .desejo-tag.bom{background:#e0edfc;color:#184673}
 .desejo-tag.razoavel{background:#fdf1d6;color:#7a5209}
 .desejo-tag.ruim{background:#fbe3e5;color:#a4232b}
+
+/* paleta do banner das pautas do Radar (extraida da ilustracao) */
+[data-radar-art=acm-lojas]{--cover:#e0e7f7;--bloom:#ecf1fa;--cover-ink:#54146b;--cover-muted:#7e5395;--badge:#cbc7e2;--badge-ink:#54146b}
+[data-radar-art=browserstack-leitores-tela]{--cover:#e3edf5;--bloom:#eef4f9;--cover-ink:#18243b;--cover-muted:#556073;--badge:#c5cfd9;--badge-ink:#18243b}
+[data-radar-art=china-gbt37668]{--cover:#e9e1db;--bloom:#f2ede9;--cover-ink:#19233b;--cover-muted:#575c6b;--badge:#cac4c3;--badge-ink:#19233b}
+[data-radar-art=cloudscape-escape-ordenacao]{--cover:#d7e8f2;--bloom:#e7f1f7;--cover-ink:#19233b;--cover-muted:#525e72;--badge:#bacad7;--badge-ink:#19233b}
+[data-radar-art=decidim-design-system-v1]{--cover:#ecf3ef;--bloom:#f4f8f5;--cover-ink:#203d36;--cover-muted:#5d746e;--badge:#cdd8d3;--badge-ink:#203d36}
+[data-radar-art=espanha-atendimento-acessivel]{--cover:#f8f0e6;--bloom:#fbf6f0;--cover-ink:#442f24;--cover-muted:#7a695e;--badge:#ddd3c9;--badge-ink:#442f24}
+[data-radar-art=euro-digital-acessivel]{--cover:#ecf3ef;--bloom:#f4f8f5;--cover-ink:#203d36;--cover-muted:#5d746e;--badge:#cdd8d3;--badge-ink:#203d36}
+[data-radar-art=figma-diretrizes]{--cover:#efdfed;--bloom:#f5ecf4;--cover-ink:#000000;--cover-muted:#484347;--badge:#cbbec9;--badge-ink:#000000}
+[data-radar-art=haia-tokens-formularios]{--cover:#f1e2ee;--bloom:#f7eef5;--cover-ink:#17233a;--cover-muted:#585c70;--badge:#d0c5d3;--badge-ink:#17233a}
+[data-radar-art=meta-agentes]{--cover:#dde6f8;--bloom:#ebf0fb;--cover-ink:#29367d;--cover-muted:#5f6ba2;--badge:#c2cce6;--badge-ink:#29367d}
+[data-radar-art=nigeria-design-system]{--cover:#ecf3ef;--bloom:#f4f8f5;--cover-ink:#203d36;--cover-muted:#5d746e;--badge:#cdd8d3;--badge-ink:#203d36}
+[data-radar-art=nz-mercado-online]{--cover:#f8f0e6;--bloom:#fbf6f0;--cover-ink:#442f24;--cover-muted:#7a695e;--badge:#ddd3c9;--badge-ink:#442f24}
+[data-radar-art=pace-benchmark-ia]{--cover:#ecf3ef;--bloom:#f4f8f5;--cover-ink:#203d36;--cover-muted:#5d746e;--badge:#cdd8d3;--badge-ink:#203d36}
+[data-radar-art=polonia-acessibilidade-telecom]{--cover:#f8f0e6;--bloom:#fbf6f0;--cover-ink:#442f24;--cover-muted:#7a695e;--badge:#ddd3c9;--badge-ink:#442f24}
+[data-radar-art=rgaa5-beta]{--cover:#ecf3ef;--bloom:#f4f8f5;--cover-ink:#203d36;--cover-muted:#5d746e;--badge:#cdd8d3;--badge-ink:#203d36}
+[data-radar-art=smarthr-lint-formularios]{--cover:#d9eff1;--bloom:#e8f5f7;--cover-ink:#17233a;--cover-muted:#516071;--badge:#bcd0d6;--badge-ink:#17233a}
+[data-radar-art=strapi-foco-componentes]{--cover:#e4e0fa;--bloom:#efecfc;--cover-ink:#1b243c;--cover-muted:#575c75;--badge:#c6c4de;--badge-ink:#1b243c}
+[data-radar-art=ucrania-acessibilidade-municipios]{--cover:#f8f0e6;--bloom:#fbf6f0;--cover-ink:#442f24;--cover-muted:#7a695e;--badge:#ddd3c9;--badge-ink:#442f24}
+[data-radar-art=validacao-cognitiva-andaluzia]{--cover:#f8f0e6;--bloom:#fbf6f0;--cover-ink:#442f24;--cover-muted:#7a695e;--badge:#ddd3c9;--badge-ink:#442f24}
