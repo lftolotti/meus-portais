@@ -56,7 +56,7 @@
     caixa:{rotulo:'Caixa',valor:function(li){var n=parseFloat(li.getAttribute('data-caixa'));return isFinite(n)?String(Math.floor(n)):'';},
            nome:function(v){var n=parseFloat(v);if(!isFinite(n)||n<=0)return 'Não informado';
              if(n<30)return 'Menor que 30 mm';
-             if(n>=32&&n<=34)return '32 mm a 34 mm';
+             if(n>=30&&n<=34)return '30 mm a 34 mm';
              return Math.floor(n)+' mm';}},
     mov:{rotulo:'Movimento',valor:function(li){return li.getAttribute('data-mov')||'';},
          nome:function(v){return v==='automatico'?'Automático':v==='quartzo'?'Quartzo':v==='mecanico'?'Mecânico':'Não informado';}}
