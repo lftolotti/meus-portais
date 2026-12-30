@@ -53,9 +53,9 @@
   var dims={
     tipo:{rotulo:'Tipo',valor:function(li){return li.getAttribute('data-tipo')||'';},
           nome:function(v){var b=[].slice.call(document.querySelectorAll('.col-filters .chip')).filter(function(c){return c.getAttribute('data-tipo')===v;})[0];return b?b.textContent:v;}},
-    caixa:{rotulo:'Caixa',valor:function(li){var n=parseFloat(li.getAttribute('data-caixa'));return isFinite(n)?String(n):'';},
+    caixa:{rotulo:'Caixa',valor:function(li){var n=parseFloat(li.getAttribute('data-caixa'));return isFinite(n)?String(Math.floor(n)):'';},
            nome:function(v){var n=parseFloat(v);if(!isFinite(n)||n<=0)return 'Não informado';
-             return String(n).replace('.',',')+' mm';}},
+             return Math.floor(n)+' mm';}},
     mov:{rotulo:'Movimento',valor:function(li){return li.getAttribute('data-mov')||'';},
          nome:function(v){return v==='automatico'?'Automático':v==='quartzo'?'Quartzo':v==='mecanico'?'Mecânico':'Não informado';}}
   };
