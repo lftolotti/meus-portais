@@ -61,14 +61,24 @@
   }
 
   function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        toast('Referência copiada');
-      }, function () {
-        toast(legacyCopy(text) ? 'Referência copiada' : 'Não deu pra copiar');
-      });
-    } else {
+    var done = false;
+    function ok() { if (!done) { done = true; toast('Referência copiada'); } }
+    function fail() {
+      if (done) return;
+      done = true;
       toast(legacyCopy(text) ? 'Referência copiada' : 'Não deu pra copiar');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(ok, fail);
+      } catch (e) {
+        fail();
+        return;
+      }
+      /* se a permissão não responder, cai no método antigo em vez de ficar mudo */
+      setTimeout(fail, 350);
+    } else {
+      fail();
     }
   }
 
