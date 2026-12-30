@@ -472,8 +472,9 @@ body.colecao{background:#f2f2f7}
 .col-perf circle{fill:var(--blue)}
 .col-perf-axis{display:flex;justify-content:space-between;margin:5px 0 0;font-size:12px;color:var(--secondary);font-variant-numeric:tabular-nums}
 .col-perf-src{margin:6px 0 0;font-size:11px;line-height:1.35;color:#8e8e93}
-.est-line{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}
+.est-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 6px}
 .est-line .valuation{margin:0}
+.est-date{font-weight:400;font-size:14px;letter-spacing:0;color:var(--secondary)}
 .est-tag{flex:0 0 auto;border-radius:999px;padding:4px 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .est-tag.down{background:#f4e5ec;color:#922e49}
 .est-tag.up{background:#e0f3e9;color:#16644d}
