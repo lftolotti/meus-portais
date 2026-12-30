@@ -55,6 +55,7 @@
           nome:function(v){var b=[].slice.call(document.querySelectorAll('.col-filters .chip')).filter(function(c){return c.getAttribute('data-tipo')===v;})[0];return b?b.textContent:v;}},
     caixa:{rotulo:'Caixa',valor:function(li){var n=parseFloat(li.getAttribute('data-caixa'));return isFinite(n)?String(Math.floor(n)):'';},
            nome:function(v){var n=parseFloat(v);if(!isFinite(n)||n<=0)return 'Não informado';
+             if(n<30)return 'Menor que 30 mm';
              return Math.floor(n)+' mm';}},
     mov:{rotulo:'Movimento',valor:function(li){return li.getAttribute('data-mov')||'';},
          nome:function(v){return v==='automatico'?'Automático':v==='quartzo'?'Quartzo':v==='mecanico'?'Mecânico':'Não informado';}}
@@ -70,7 +71,7 @@
     if(dim==='caixa'){
       ordem.sort(function(a,b){
         var na=parseFloat(String(a).replace(',','.')),nb=parseFloat(String(b).replace(',','.'));
-        var va=isFinite(na)?na:9999,vb=isFinite(nb)?nb:9999;
+        var va=/^Menor/.test(a)?-1:(isFinite(na)?na:9999),vb=/^Menor/.test(b)?-1:(isFinite(nb)?nb:9999);
         return va-vb;
       });
     } else {
