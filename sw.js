@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v129-radar31`;
+const cacheName = `${prefix}v130-hublot`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -177,6 +177,11 @@ const publicFiles = new Set([
   './desejo-fc206n3s6b.html',
   './desejo-fc206-card.webp',
   './desejo-fc206-frontal.webp',
+  './desejo-hublot-mdm.html',
+  './desejo-hublot-mdm-card.webp',
+  './desejo-hublot-mdm-frontal.webp',
+  './collectorswatches.webp',
+  './bezel.webp',
   './radar-orbit-agentes-teste.html',
   './radar-orbit-agentes.png',
   './radar-fontes-licenciadas-ia.html',
