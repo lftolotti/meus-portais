@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v126-presage-serie`;
+const cacheName = `${prefix}v127-fc206`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -174,6 +174,9 @@ const publicFiles = new Set([
   './desejo-mido-oceanstar.html',
   './desejo-mido-oceanstar-card.webp',
   './desejo-mido-oceanstar-frontal.webp',
+  './desejo-fc206n3s6b.html',
+  './desejo-fc206-card.webp',
+  './desejo-fc206-frontal.webp',
   './jomashop.webp',
   './watchmaxx.webp',
   './desejo-wby1111.html',
