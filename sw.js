@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v127-fc206`;
+const cacheName = `${prefix}v128-ed31`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -177,6 +177,14 @@ const publicFiles = new Set([
   './desejo-fc206n3s6b.html',
   './desejo-fc206-card.webp',
   './desejo-fc206-frontal.webp',
+  './capa-ed31-grand-seiko-reajuste-fevereiro-2027.webp',
+  './foto-ed31-grand-seiko-reajuste-fevereiro-2027.webp',
+  './capa-ed31-enoksen-fly-e03-l-38-mm.webp',
+  './foto-ed31-enoksen-fly-e03-l-38-mm.webp',
+  './capa-ed31-mickey-bulova-accutron-1977.webp',
+  './foto-ed31-mickey-bulova-accutron-1977.webp',
+  './capa-ed31-tag-f1-ca1211-segunda-geracao.webp',
+  './foto-ed31-tag-f1-ca1211-segunda-geracao.webp',
   './jomashop.webp',
   './watchmaxx.webp',
   './desejo-wby1111.html',
