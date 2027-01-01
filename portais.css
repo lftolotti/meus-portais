@@ -566,3 +566,5 @@ body.colecao{background:#f2f2f7}
 .watch-section .watch-edition .watch-item[data-cover-composed] .watch-caption{z-index:2}
 .watch-section .watch-edition .watch-item[data-cover-composed] .watch-item-kind{color:rgba(255,255,255,.85)}
 .watch-section .watch-edition .watch-item[data-cover-composed] .watch-caption h3{color:#fff}
+[data-radar-art=sebi-auditoria-acessibilidade]{--cover:#eef1f7;--cover-ink:#1c2430;--cover-muted:#4a5568;--bloom:#dfe6f0;--badge:#e3e9f2}
+[data-radar-art=nys-tokens-dtcg]{--cover:#efedf8;--cover-ink:#2a2350;--cover-muted:#4b4370;--bloom:#ded9f0;--badge:#e9e6f6}
