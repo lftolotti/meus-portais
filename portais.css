@@ -115,7 +115,7 @@
 .radar-title .lede{max-width:46ch;margin-top:11px;font-size:clamp(17px,2.4vw,24px);line-height:1.29;letter-spacing:-.02em}
 .radar-title .edition{margin-top:16px}
 .radar-visual{margin-top:27px;border-radius:var(--radius);background:#f8f4ed;overflow:hidden;position:relative;isolation:isolate;height:clamp(205px,33vw,480px)}
-.radar-visual img{width:100%;height:100%;object-fit:cover;object-position:center 53%}
+.radar-visual img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .radar-themes{margin-block:20px clamp(25px,4vw,43px)}
 .radar-themes ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
 .radar-themes a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:980px;background:#f1f1f4;color:#29292c;font-size:13px;font-weight:600;white-space:nowrap}
