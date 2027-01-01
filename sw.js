@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v145-radar-cards-ajuste-2027-01-01`;
+const cacheName = `${prefix}v146-espanha-rd707-2027-01-01`;
 const publicFiles = new Set([
   './bezel.webp',
   './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
@@ -231,6 +231,8 @@ const publicFiles = new Set([
   './portal-capa.svg',
   './radar-atendimento-acessivel.png',
   './radar-capa-20270101.png',
+  './radar-espanha-acessibilidade-cognitiva.html',
+  './radar-espanha-acessibilidade-cognitiva.webp',
   './radar-espanha-atendimento-acessivel.html',
   './radar-espanha-atendimento-acessivel.webp',
   './radar-euro-digital-acessivel.html',
@@ -258,6 +260,7 @@ const publicFiles = new Set([
   './radar.html',
   './radar.webp',
   './real-nys.png',
+  './real-rd707.png',
   './real-sebi.png',
   './relogios-formula-1.html',
   './relogios-mercado.html',
