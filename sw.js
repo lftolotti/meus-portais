@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v142-home-radar-capa`;
+const cacheName = `${prefix}v143-ed32-relogios`;
 const publicFiles = new Set([
   './capa-ed25-barkoutsiders-naval-watch-howl003.webp',
   './capa-ed25-bradley-mickey-cabeca-movel.webp',
@@ -195,6 +195,14 @@ const publicFiles = new Set([
   './radar-orbit-agentes.png',
   './radar-fontes-licenciadas-ia.html',
   './radar-fontes-ia.png',
+  './capa-ed32-grand-seiko-hana-ikada-32-sbgx363.webp',
+  './foto-ed32-grand-seiko-hana-ikada-32-sbgx363.webp',
+  './capa-ed32-thorn-t031-gmt-automatico.webp',
+  './foto-ed32-thorn-t031-gmt-automatico.webp',
+  './capa-ed32-disney-fossil-mickey-big-tic-le1232.webp',
+  './foto-ed32-disney-fossil-mickey-big-tic-le1232.webp',
+  './capa-ed32-tag-heuer-heroes-of-speed-2027.webp',
+  './foto-ed32-tag-heuer-heroes-of-speed-2027.webp',
   './capa-ed31-grand-seiko-reajuste-fevereiro-2027.webp',
   './foto-ed31-grand-seiko-reajuste-fevereiro-2027.webp',
   './capa-ed31-enoksen-fly-e03-l-38-mm.webp',
