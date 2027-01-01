@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v144-radar-cards-simbolicos-2027-01-01`;
+const cacheName = `${prefix}v145-radar-cards-ajuste-2027-01-01`;
 const publicFiles = new Set([
   './bezel.webp',
   './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
