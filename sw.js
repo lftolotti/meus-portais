@@ -1,13 +1,9 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v147-espanha-rd707-captura-2027-01-01`;
+const cacheName = `${prefix}v148-smw005d-2027-01-02`;
 const publicFiles = new Set([
   './bezel.webp',
-  './capa-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
-  './capa-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
-  './capa-ed28-seiko-presage-hcb012-hcb013-jardim-de-inverno.webp',
-  './capa-ed28-tag-f1-nome-veio-da-mclaren.webp',
   './capa-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
   './capa-ed29-horage-revolution-3-superjust-microreg.webp',
   './capa-ed29-rolex-aumento-2027-so-no-aco.webp',
@@ -103,6 +99,9 @@ const publicFiles = new Set([
   './colecao-seiko-credor-2f70-5340-ficha.webp',
   './colecao-seiko-credor-2f70-5340.html',
   './colecao-seiko-credor-2f70-5340.webp',
+  './colecao-seiko-metronome-mickey-ficha.webp',
+  './colecao-seiko-metronome-mickey.html',
+  './colecao-seiko-metronome-mickey.webp',
   './colecao-seiko-sbtr053-ficha.webp',
   './colecao-seiko-sbtr053.html',
   './colecao-seiko-sbtr053.webp',
@@ -195,10 +194,6 @@ const publicFiles = new Set([
   './ebay.webp',
   './edicoes.js',
   './filtros-relogios.js',
-  './foto-ed28-bradley-mickey-angels-and-demons-tom-hanks.webp',
-  './foto-ed28-farer-alert-navy-36-mm-calibre-la-joux-perret.webp',
-  './foto-ed28-seiko-presage-hcb012-hcb013-jardim-de-inverno.webp',
-  './foto-ed28-tag-f1-nome-veio-da-mclaren.webp',
   './foto-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
   './foto-ed29-horage-revolution-3-superjust-microreg.webp',
   './foto-ed29-rolex-aumento-2027-so-no-aco.webp',
@@ -235,9 +230,6 @@ const publicFiles = new Set([
   './radar-espanha-acessibilidade-cognitiva.webp',
   './radar-espanha-atendimento-acessivel.html',
   './radar-espanha-atendimento-acessivel.webp',
-  './radar-euro-digital-acessivel.html',
-  './radar-euro-digital-acessivel.webp',
-  './radar-euro-digital.png',
   './radar-fontes-ia.png',
   './radar-fontes-licenciadas-ia.html',
   './radar-nys-tokens-dtcg.html',
@@ -255,8 +247,6 @@ const publicFiles = new Set([
   './radar-ucrania-acessibilidade-municipios.html',
   './radar-ucrania-acessibilidade-municipios.webp',
   './radar-ucrania-acessibilidade.png',
-  './radar-validacao-cognitiva-andaluzia.html',
-  './radar-validacao-cognitiva.png',
   './radar.html',
   './radar.webp',
   './real-nys.png',
