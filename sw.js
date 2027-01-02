@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v149-alba-v707-2027-01-02`;
+const cacheName = `${prefix}v150-ajuste-valor-pago-2027-01-02`;
 const publicFiles = new Set([
   './bezel.webp',
   './capa-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
