@@ -4,22 +4,6 @@ const prefix = `meus-portais-publicos:${scope.pathname}:`;
 const cacheName = `${prefix}v156-radar0201-capas`;
 const publicFiles = new Set([
   './bezel.webp',
-  './radar-orbit-agentes-teste.webp?v=156',
-  './radar-pace-benchmark-ia.webp?v=156',
-  './radar-nigeria-design-system.webp?v=156',
-  './radar-nys-tokens-dtcg.webp?v=156',
-  './radar-fontes-ia.png?v=156',
-  './radar-nys-wcag-22-estado.webp?v=156',
-  './radar-hti5-wcag-portais-saude.webp?v=156',
-  './radar-nz-mercado-online.webp?v=156',
-  './radar-polonia-acessibilidade-telecom.webp?v=156',
-  './radar-espanha-acessibilidade-cognitiva.webp?v=156',
-  './radar-sebi-auditoria-acessibilidade.webp?v=156',
-  './radar-rgaa5-beta.webp?v=156',
-  './radar-ucrania-acessibilidade-municipios.webp?v=156',
-  './radar-espanha-atendimento-acessivel.webp?v=156',
-  './radar-euro-digital-acessivel.webp?v=156',
-  './radar-validacao-cognitiva.png?v=156',
   './radar-nys-wcag-22-estado.html',
   './real-nys-wcag.png',
   './radar-nys-wcag-22-estado.webp',
@@ -323,12 +307,13 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
  const request = event.request;
- // Exact, versioned public allowlist: never intercept other paths, queries, or origins.
+ // Public allowlist by path: a versioned query (?v=) still maps to its listed file.
  if (request.method !== 'GET') return;
  const cacheURL = new URL(request.url);
  // A same-page anchor selects a story, not another network resource.
  if (request.mode === 'navigate') cacheURL.hash = '';
- const key = cacheURL.href;
+ const bare = cacheURL.origin + cacheURL.pathname;
+ const key = publicFiles.has(cacheURL.href) ? cacheURL.href : bare;
  if (!publicFiles.has(key)) return;
  event.respondWith((async () => {
  const cache = await caches.open(cacheName);
