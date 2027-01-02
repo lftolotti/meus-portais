@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v154-radar0201-2027-01-02`;
+const cacheName = `${prefix}v155-radar0201-gradiente`;
 const publicFiles = new Set([
   './bezel.webp',
   './radar-nys-wcag-22-estado.html',
