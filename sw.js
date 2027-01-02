@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v151-valor-pago-em-reais-2027-01-02`;
+const cacheName = `${prefix}v152-fossil-li1561-2027-01-02`;
 const publicFiles = new Set([
   './bezel.webp',
   './capa-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
@@ -51,6 +51,9 @@ const publicFiles = new Set([
   './colecao-fc-270-ficha.webp',
   './colecao-fc-270.html',
   './colecao-fc-270.webp',
+  './colecao-fossil-mickey-li-1561-ficha.webp',
+  './colecao-fossil-mickey-li-1561.html',
+  './colecao-fossil-mickey-li-1561.webp',
   './colecao-grand-seiko-sbgw231-ficha.webp',
   './colecao-grand-seiko-sbgw231.html',
   './colecao-grand-seiko-sbgw231.webp',
