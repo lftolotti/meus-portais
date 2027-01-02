@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v152-fossil-li1561-2027-01-02`;
+const cacheName = `${prefix}v153-relogios-ed33-2027-01-02`;
 const publicFiles = new Set([
   './bezel.webp',
   './capa-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
@@ -20,6 +20,10 @@ const publicFiles = new Set([
   './capa-ed32-grand-seiko-hana-ikada-32-sbgx363.webp',
   './capa-ed32-tag-heuer-heroes-of-speed-2027.webp',
   './capa-ed32-thorn-t031-gmt-automatico.webp',
+  './capa-ed33-g-shock-dw-5600-hokusai.webp',
+  './capa-ed33-kuoe-funade-90-014.webp',
+  './capa-ed33-mickey-gerald-genta-74448.webp',
+  './capa-ed33-tag-heuer-formula-1-2027.webp',
   './chrono24.webp',
   './colecao-anders-ac1-ficha.webp',
   './colecao-anders-ac1.html',
@@ -216,6 +220,10 @@ const publicFiles = new Set([
   './foto-ed32-grand-seiko-hana-ikada-32-sbgx363.webp',
   './foto-ed32-tag-heuer-heroes-of-speed-2027.webp',
   './foto-ed32-thorn-t031-gmt-automatico.webp',
+  './foto-ed33-g-shock-dw-5600-hokusai.webp',
+  './foto-ed33-kuoe-funade-90-014.webp',
+  './foto-ed33-mickey-gerald-genta-74448.webp',
+  './foto-ed33-tag-heuer-formula-1-2027.webp',
   './home-colecao-coeso.webp',
   './home-relogios-coeso.webp',
   './icone-192.png',
