@@ -1,7 +1,7 @@
 'use strict';
 const scope = new URL(self.registration.scope);
 const prefix = `meus-portais-publicos:${scope.pathname}:`;
-const cacheName = `${prefix}v148-smw005d-2027-01-02`;
+const cacheName = `${prefix}v149-alba-v707-2027-01-02`;
 const publicFiles = new Set([
   './bezel.webp',
   './capa-ed29-citizen-sorcerer-mickey-macys-100-anos.webp',
@@ -96,6 +96,9 @@ const publicFiles = new Set([
   './colecao-seiko-5000-7000-mickey-ficha.webp',
   './colecao-seiko-5000-7000-mickey.html',
   './colecao-seiko-5000-7000-mickey.webp',
+  './colecao-seiko-alba-mickey-v707-5110-ficha.webp',
+  './colecao-seiko-alba-mickey-v707-5110.html',
+  './colecao-seiko-alba-mickey-v707-5110.webp',
   './colecao-seiko-credor-2f70-5340-ficha.webp',
   './colecao-seiko-credor-2f70-5340.html',
   './colecao-seiko-credor-2f70-5340.webp',
